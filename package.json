@@ -1,6 +1,6 @@
 {
   "name": "gemini-enter-key-control",
-  "version": "1.6.5",
+  "version": "1.6.7",
   "private": true,
   "description": "Local regression tests for Gemini Enter Key Control",
   "scripts": {

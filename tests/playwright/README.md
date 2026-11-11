@@ -1,5 +1,13 @@
 # Gemini Playwright Mock DOM tests
 
+## 現行資料と過去記録の読み方
+
+以下の旧version・件数・PASS結果・「今回」は、各節に記載した当時の検証記録です。現在のversionは [manifest](../../manifest.json)、実行コマンドは [package.json](../../package.json)、対象・件数は同ディレクトリのspecと [Playwright設定](../../playwright.config.cjs) を参照してください。過去の結果を現在のコードの検証済み・提出済み・公開済みという根拠にしません。
+
+リリース時の責任分界は [共通開発・リリース運用覚書](https://github.com/kohei122/marusin-extension-catalog/blob/main/docs/enter-key-control-release-workflow.md)（閲覧にはcatalogのアクセス権が必要）を参照してください。Oopsの正式適用範囲は権限のある開発環境で確認し、設定や過去の成功だけから現在のリリース可否を判断しません。
+
+以下の調査・DOM契約・35件のBrowser検証は2026-10-06時点の記録です。後続の実装・テスト追加を反映した現行仕様一覧ではありません。
+
 ## 実行
 
 Node >=20、Playwright 1.63.0（ChatGPTと同じ）、bundled Chromiumを使用する。
@@ -137,7 +145,9 @@ button.submit-button[type=submit]依存をmessage-container内の一意buttonへ
 - 他のmanifest/worker/helperは現行。旧拡張全体の再現ではなく送信selector回帰の比較。
 - 一時コピー・失敗artifactは削除。本番コードとGit履歴は変更していない。
 
-## Oopsへの次工程
+## Oopsへの次工程（導入時の計画・履歴）
+
+以下は導入当時の設定案です。現在はUnit／Browserの共通Runner登録とCI接続が存在するため、未接続という案内や新規登録指示としては使用しません。現在の適用範囲・対象commit・実行結果は別途確認します。
 
 Oops config/CIは今回変更しない。将来の設定候補:
 

@@ -171,5 +171,5 @@ Before release, verify the installed extension in Chrome: permission accept/deny
 ## Browser regression tests
 
 Run `npm ci` and `npx playwright install chromium`, then `npm run test:unit`, `npm run test:browser`, or `npm run test:all`.
-The existing three unit scripts are unchanged. The 35 added browser tests load the shipping extension into bundled Chromium against local mock fixtures, without contacting Google services.
+The initial browser-test introduction added 35 tests; this is a historical count, not the current suite size. Browser tests load the shipping extension into bundled Chromium against local mock fixtures, without contacting Google services. Current commands and test definitions are in [package.json](package.json) and [tests/playwright/](tests/playwright/).
 See [Playwright Mock DOM tests](tests/playwright/README.md) for service scope, URL interception, historical regression evidence, and limits.

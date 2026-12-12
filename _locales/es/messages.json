@@ -1,39 +1,45 @@
 {
+  "appDescription": {
+    "message": "Usa Enter para crear nuevas líneas en Gemini, Gemini Notebook, Google Flow, Google Chat y Chat dentro de Gmail."
+  },
   "appName": {
     "message": "Gemini Enter Key Control (by marusin)"
   },
   "appNameShort": {
     "message": "Gemini Enter Key Control"
   },
-  "appDescription": {
-    "message": "Usa Enter para crear nuevas líneas en Gemini, Gemini Notebook, Google Flow, Google Chat y Chat dentro de Gmail."
+  "detailsLabel": {
+    "message": "Detalles"
   },
   "enableEnterControl": {
     "message": "Activar control de Enter"
   },
-  "sendKey": {
-    "message": "Tecla de envío"
+  "flowAccessDenied": {
+    "message": "No se concedió el permiso. Google Flow sigue desactivado."
   },
-  "modeShift": {
-    "message": "Shift+Enter"
+  "flowAccessEnable": {
+    "message": "Activar Flow actual"
   },
-  "modeCtrl": {
-    "message": "Ctrl+Enter"
+  "flowAccessNote": {
+    "message": "Se necesita acceso al sitio para usar el Google Flow actual."
   },
-  "modeCmd": {
-    "message": "Cmd+Enter"
+  "flowShiftOnlyNotice": {
+    "message": "Google Flow solo está disponible con Shift+Enter."
   },
-  "modeCombo": {
-    "message": "Shift+Ctrl+Enter"
+  "flowShortcutNotice": {
+    "message": "Actualmente, Google Flow no admite atajos de envío con la tecla Command."
   },
-  "modeShiftCmd": {
-    "message": "Shift+Cmd+Enter"
+  "googleAiModeDenied": {
+    "message": "No se concedió el permiso. AI Mode sigue desactivado."
   },
-  "modeBoth": {
-    "message": "Shift+Enter / Ctrl+Enter"
+  "googleAiModeEnable": {
+    "message": "Búsqueda IA de Google"
   },
-  "modeBothMac": {
-    "message": "Shift / Ctrl / Cmd + Enter"
+  "googleAiModeError": {
+    "message": "No se pudo actualizar AI Mode. Inténtalo de nuevo."
+  },
+  "googleAiServiceName": {
+    "message": "Búsqueda IA de Google"
   },
   "language": {
     "message": "Idioma"
@@ -41,49 +47,46 @@
   "languageSetting": {
     "message": "Idioma"
   },
-  "versionLabel": {
-    "message": "Versión"
+  "modeBoth": {
+    "message": "Shift+Enter / Ctrl+Enter"
+  },
+  "modeBothMac": {
+    "message": "Shift / Ctrl / Cmd + Enter"
+  },
+  "modeCmd": {
+    "message": "Cmd+Enter"
+  },
+  "modeCombo": {
+    "message": "Shift+Ctrl+Enter"
+  },
+  "modeCtrl": {
+    "message": "Ctrl+Enter"
+  },
+  "modeShift": {
+    "message": "Shift+Enter"
+  },
+  "modeShiftCmd": {
+    "message": "Shift+Cmd+Enter"
   },
   "otherExtensions": {
     "message": "Ver extensiones de Chrome"
   },
-  "sidePanelNotice": {
-    "message": "Compatible con Gemini, Gemini Notebook, Google Flow, Google Chat en la Web y Google Chat dentro de Gmail. No se admiten el panel lateral de Gemini integrado en el navegador ni el chat de Google Meet."
-  },
-  "flowShortcutNotice": {
-    "message": "Actualmente, Google Flow no admite atajos de envío con la tecla Command."
-  },
-  "googleAiModeEnable": {
-    "message": "Búsqueda IA de Google"
-  },
-  "googleAiModeDenied": {
-    "message": "No se concedió el permiso. AI Mode sigue desactivado."
-  },
-  "googleAiModeError": {
-    "message": "No se pudo actualizar AI Mode. Inténtalo de nuevo."
-  },
-  "detailsLabel": {
-    "message": "Detalles"
-  },
-  "servicesTitle": {
-    "message": "Servicios"
-  },
-  "googleAiServiceName": {
-    "message": "Búsqueda IA de Google"
-  },
-  "flowAccessNote": {
-    "message": "Se necesita acceso al sitio para usar el Google Flow actual."
-  },
-  "flowAccessEnable": {
-    "message": "Activar Flow actual"
-  },
-  "flowAccessDenied": {
-    "message": "No se concedió acceso. Solo está activo el Flow anterior."
+  "sendKey": {
+    "message": "Tecla de envío"
   },
   "serviceError": {
     "message": "No se pudo actualizar la configuración. Inténtalo de nuevo."
   },
-  "flowShiftOnlyNotice": {
-    "message": "Google Flow solo está disponible con Shift+Enter."
+  "servicesTitle": {
+    "message": "Servicios"
+  },
+  "sidePanelNotice": {
+    "message": "Compatible con Gemini, Gemini Notebook, Google Flow, Google Chat en la Web y Google Chat dentro de Gmail. No se admiten el panel lateral de Gemini integrado en el navegador ni el chat de Google Meet."
+  },
+  "versionLabel": {
+    "message": "Versión"
+  },
+  "languageAuto": {
+    "message": "Automático"
   }
 }

@@ -30,7 +30,7 @@
   function composer(target) {
     if (!isAiUrl() || !(target instanceof HTMLTextAreaElement) ||
         document.activeElement !== target || !target.isConnected || target.readOnly ||
-        disabled(target) || !visible(target) || target.getAttribute("maxlength") !== "8192" ||
+        disabled(target) || !visible(target) ||
         target.getAttribute("role") === "combobox" || target.closest('[role="dialog"], dialog')) return null;
     let root = target.parentElement;
     for (let depth = 1; root && depth <= MAX_DEPTH; depth++, root = root.parentElement) {

@@ -1,0 +1,92 @@
+{
+  "appDescription": {
+    "message": "Gebruik Enter voor een nieuwe regel in Gemini, Gemini Notebook, Google Flow, Google Chat en Chat in Gmail."
+  },
+  "appName": {
+    "message": "Gemini Enter Key Control (by marusin)"
+  },
+  "appNameShort": {
+    "message": "Gemini Enter Key Control"
+  },
+  "detailsLabel": {
+    "message": "Details"
+  },
+  "enableEnterControl": {
+    "message": "Enter-bediening inschakelen"
+  },
+  "flowAccessDenied": {
+    "message": "Geen toestemming verleend. Google Flow blijft uitgeschakeld."
+  },
+  "flowAccessEnable": {
+    "message": "Huidige versie van Flow inschakelen"
+  },
+  "flowAccessNote": {
+    "message": "Voor de huidige versie van Google Flow is toegang tot de website vereist."
+  },
+  "flowShiftOnlyNotice": {
+    "message": "In Google Flow kun je alleen met Shift+Enter verzenden."
+  },
+  "flowShortcutNotice": {
+    "message": "Sneltoetsen met Cmd voor verzenden werken momenteel niet in Google Flow."
+  },
+  "googleAiModeDenied": {
+    "message": "Geen toestemming verleend. Zoeken met AI blijft uitgeschakeld."
+  },
+  "googleAiModeEnable": {
+    "message": "Google Zoeken met AI"
+  },
+  "googleAiModeError": {
+    "message": "De instelling voor zoeken met AI kon niet worden gewijzigd. Probeer het opnieuw."
+  },
+  "googleAiServiceName": {
+    "message": "Google Zoeken met AI"
+  },
+  "language": {
+    "message": "Taal"
+  },
+  "languageSetting": {
+    "message": "Weergavetaal"
+  },
+  "modeBoth": {
+    "message": "Shift+Enter / Ctrl+Enter"
+  },
+  "modeBothMac": {
+    "message": "Shift / Ctrl / Cmd + Enter"
+  },
+  "modeCmd": {
+    "message": "Cmd+Enter"
+  },
+  "modeCombo": {
+    "message": "Shift+Ctrl+Enter"
+  },
+  "modeCtrl": {
+    "message": "Ctrl+Enter"
+  },
+  "modeShift": {
+    "message": "Shift+Enter"
+  },
+  "modeShiftCmd": {
+    "message": "Shift+Cmd+Enter"
+  },
+  "otherExtensions": {
+    "message": "Chrome-extensies bekijken"
+  },
+  "sendKey": {
+    "message": "Sneltoets voor verzenden"
+  },
+  "serviceError": {
+    "message": "De instellingen konden niet worden gewijzigd. Probeer het opnieuw."
+  },
+  "servicesTitle": {
+    "message": "Services"
+  },
+  "sidePanelNotice": {
+    "message": "Ondersteunt Gemini, Gemini Notebook, Google Flow, Google Chat op het web en Google Chat in Gmail. Het Gemini-zijpaneel van de browser en chat in Google Meet worden niet ondersteund."
+  },
+  "versionLabel": {
+    "message": "Versie"
+  },
+  "languageAuto": {
+    "message": "Automatisch"
+  }
+}

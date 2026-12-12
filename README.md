@@ -33,7 +33,7 @@ A Chrome extension that controls Enter key behavior in Gemini, Gemini Notebook, 
 - Turning the AI Mode option off stops handling, removes its dynamic script registration, and releases the optional site permission. Revoking site access also disables the option.
 - Uses an isolated content script; no input is collected, stored, logged, or sent to an external service by the extension.
 - Initial support is limited to `www.google.com`. Other entry URLs (including `/ai` before redirection) and changed or ambiguous composer structures are left untouched.
-- The composer currently requires `maxlength="8192"` plus a unique nearby `data-xid="input-plate-send-button"` within six ancestors. These are internal Google UI details and may change.
+- The focused, editable AI Mode textarea is matched to a single nearby text-send button (`data-xid="input-plate-send-button"`) within six ancestors. Its maximum length is not used to identify it. Ambiguous inputs and voice buttons remain excluded.
 - After reloading/updating the extension during local testing, reload existing Google tabs before testing the new version.
 
 ## Google Chat
@@ -66,6 +66,10 @@ A Chrome extension that controls Enter key behavior in Gemini, Gemini Notebook, 
 3. Start using Gemini with improved input behavior  
 
 ## Changelog
+
+### GEKC-AIM-01 (1.6.13 candidate, not released)
+
+- Fixed Google Search AI Mode Enter handling after the composer maximum length changed. This narrow fix does not change permissions, settings, or other services.
 
 ### 1.6.4
 - Added per-service switches and optional current Google Flow support, with separate host permissions and script lifecycle management.

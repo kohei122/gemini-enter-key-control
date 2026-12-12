@@ -1,0 +1,92 @@
+{
+  "appDescription": {
+    "message": "Mit Enter eine neue Zeile in Gemini, Gemini Notebook, Google Flow, Google Chat und Chat in Gmail beginnen."
+  },
+  "appName": {
+    "message": "Gemini Enter Key Control (by marusin)"
+  },
+  "appNameShort": {
+    "message": "Gemini Enter Key Control"
+  },
+  "detailsLabel": {
+    "message": "Details"
+  },
+  "enableEnterControl": {
+    "message": "Enter-Steuerung aktivieren"
+  },
+  "flowAccessDenied": {
+    "message": "Keine Berechtigung erteilt. Google Flow bleibt deaktiviert."
+  },
+  "flowAccessEnable": {
+    "message": "Aktuelles Flow aktivieren"
+  },
+  "flowAccessNote": {
+    "message": "Für die aktuelle Version von Google Flow ist Websitezugriff erforderlich."
+  },
+  "flowShiftOnlyNotice": {
+    "message": "In Google Flow ist nur Shift+Enter zum Senden verfügbar."
+  },
+  "flowShortcutNotice": {
+    "message": "Tastenkürzel mit Cmd zum Senden funktionieren in Google Flow derzeit nicht."
+  },
+  "googleAiModeDenied": {
+    "message": "Keine Berechtigung erteilt. Die KI-Suche bleibt deaktiviert."
+  },
+  "googleAiModeEnable": {
+    "message": "Google KI-Suche"
+  },
+  "googleAiModeError": {
+    "message": "Die Einstellung für die KI-Suche konnte nicht geändert werden. Bitte erneut versuchen."
+  },
+  "googleAiServiceName": {
+    "message": "Google KI-Suche"
+  },
+  "language": {
+    "message": "Sprache"
+  },
+  "languageSetting": {
+    "message": "Anzeigesprache"
+  },
+  "modeBoth": {
+    "message": "Shift+Enter / Ctrl+Enter"
+  },
+  "modeBothMac": {
+    "message": "Shift / Ctrl / Cmd + Enter"
+  },
+  "modeCmd": {
+    "message": "Cmd+Enter"
+  },
+  "modeCombo": {
+    "message": "Shift+Ctrl+Enter"
+  },
+  "modeCtrl": {
+    "message": "Ctrl+Enter"
+  },
+  "modeShift": {
+    "message": "Shift+Enter"
+  },
+  "modeShiftCmd": {
+    "message": "Shift+Cmd+Enter"
+  },
+  "otherExtensions": {
+    "message": "Chrome-Erweiterungen ansehen"
+  },
+  "sendKey": {
+    "message": "Tastenkürzel zum Senden"
+  },
+  "serviceError": {
+    "message": "Die Einstellungen konnten nicht geändert werden. Bitte erneut versuchen."
+  },
+  "servicesTitle": {
+    "message": "Dienste"
+  },
+  "sidePanelNotice": {
+    "message": "Unterstützt Gemini, Gemini Notebook, Google Flow, Google Chat im Web und in Gmail. Die Gemini-Seitenleiste des Browsers und der Google Meet-Chat werden nicht unterstützt."
+  },
+  "versionLabel": {
+    "message": "Version"
+  },
+  "languageAuto": {
+    "message": "Automatisch"
+  }
+}

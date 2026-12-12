@@ -61,6 +61,9 @@ const FLOW_TEXTBOX_SELECTOR =
   '[data-slate-editor="true"][role="textbox"][contenteditable="true"]';
 const GOOGLE_CHAT_COMPOSER_ROOT_SELECTOR =
   'c-wiz[data-is-room-compose-postbar="true"][role="region"]';
+// The detailed-thread reply postbar does not carry data-is-room-compose-postbar.
+const GOOGLE_CHAT_THREAD_ROOT_SELECTOR =
+  'c-wiz[jsname="kBQE3c"][role="region"][data-is-detailed-thread-view="true"][data-topic-id][data-group-id]';
 const GOOGLE_CHAT_EDITOR_SELECTOR =
   '[role="textbox"][contenteditable="true"][aria-multiline="true"][g_editable="true"]';
 const GOOGLE_CHAT_EMBEDDED_EDITOR_SELECTOR =
@@ -299,7 +302,7 @@ const FLOW_EXCLUDED_BUTTON_TEXT_PATTERNS = [
 ];
 
 let settings = { ...DEFAULT_SETTINGS };
-const SERVICE_DEFAULTS = { geminiEnabled: true, notebookEnabled: true, googleChatEnabled: true, flowEnabled: true };
+const SERVICE_DEFAULTS = { geminiEnabled: true, notebookEnabled: true, googleChatEnabled: true, flowEnabled: false };
 let serviceSettings = { ...SERVICE_DEFAULTS };
 let serviceEpoch = 0;
 function currentServiceKey() {
@@ -322,7 +325,6 @@ function scheduleControlled(callback, delay) {
 let rawStoredSettings = null;
 let settingsLoaded = false;
 let isMacPlatform = false;
-let isDispatchingSyntheticEnter = false;
 let isDispatchingSyntheticFlowEnter = false;
 let isFlowSendLocked = false;
 let flowReactBridgeToken = null;
@@ -338,20 +340,30 @@ function sanitizeModeForPlatform(mode, isMac) {
   return sanitized;
 }
 
+function inferMacFromNavigator() {
+  const nav = globalThis.navigator;
+  const hintsPlatform = nav?.userAgentData?.platform?.trim();
+  if (hintsPlatform) return /^(macOS|Mac OS|Mac)$/i.test(hintsPlatform);
+  return /^(MacIntel|MacPPC|Mac68K|Mac)$/i.test(nav?.platform?.trim() ?? "");
+}
+
 function getIsMacPlatform() {
   return new Promise((resolve) => {
-    if (typeof chrome === "undefined" || !chrome.runtime?.getPlatformInfo) {
-      resolve(false);
+    const fallback = inferMacFromNavigator();
+    const runtime = globalThis.chrome?.runtime;
+    // The content script's runtime API does not expose getPlatformInfo in Chrome.
+    if (typeof runtime?.getPlatformInfo !== "function") {
+      resolve(fallback);
       return;
     }
 
-    chrome.runtime.getPlatformInfo((info) => {
-      if (chrome.runtime.lastError) {
-        resolve(false);
-        return;
-      }
-      resolve(info?.os === "mac");
-    });
+    try {
+      runtime.getPlatformInfo((info) => {
+        resolve(runtime.lastError || !info?.os ? fallback : info.os === "mac");
+      });
+    } catch {
+      resolve(fallback);
+    }
   });
 }
 
@@ -382,7 +394,7 @@ async function loadSettings() {
       mode: sanitizeModeForPlatform(stored.mode, isMacPlatform)
     };
     for (const key of Object.keys(SERVICE_DEFAULTS)) {
-      serviceSettings[key] = Object.hasOwn(stored, key) ? sanitizeEnabled(stored[key]) : true;
+      serviceSettings[key] = Object.hasOwn(stored, key) ? sanitizeEnabled(stored[key]) : SERVICE_DEFAULTS[key];
     }
     settings = next;
     settingsLoaded = true;
@@ -403,11 +415,10 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
     serviceEpoch++;
     isComposingActive = false;
     lastCompositionEndAt = 0;
-    isDispatchingSyntheticEnter = false;
     isFlowSendLocked = false;
   }
   for (const key of Object.keys(SERVICE_DEFAULTS)) {
-    if (key in changes) serviceSettings[key] = sanitizeEnabled(changes[key].newValue);
+    if (key in changes) serviceSettings[key] = changes[key].newValue === undefined ? SERVICE_DEFAULTS[key] : sanitizeEnabled(changes[key].newValue);
   }
   rawStoredSettings ??= {};
 
@@ -508,9 +519,26 @@ function findEmbeddedGoogleChatComposerRoot(editor) {
   return null;
 }
 
+function getRecognizedGoogleChatRoot(element) {
+  const room = element.closest(GOOGLE_CHAT_COMPOSER_ROOT_SELECTOR);
+  const thread = element.closest(GOOGLE_CHAT_THREAD_ROOT_SELECTOR);
+  return room && (!thread || thread.contains(room)) ? room : thread;
+}
+
 function getGoogleChatComposerRoot(editor) {
   if (!(editor instanceof HTMLElement)) return null;
   if (!isGoogleChatHost(location.hostname)) return null;
+
+  const knownRoot = getRecognizedGoogleChatRoot(editor);
+  if (knownRoot?.matches(GOOGLE_CHAT_THREAD_ROOT_SELECTOR)) {
+    if (!editor.matches(GOOGLE_CHAT_EMBEDDED_EDITOR_SELECTOR) ||
+        !knownRoot.getAttribute("data-topic-id") ||
+        !knownRoot.getAttribute("data-group-id") ||
+        !isElementVisible(knownRoot)) return null;
+    const editors = Array.from(knownRoot.querySelectorAll(GOOGLE_CHAT_EDITOR_SELECTOR))
+      .filter(candidate => getRecognizedGoogleChatRoot(candidate) === knownRoot);
+    return editors.length === 1 && editors[0] === editor ? knownRoot : null;
+  }
 
   const standaloneRoot = getStandaloneGoogleChatComposerRoot(editor);
   if (standaloneRoot) return standaloneRoot;
@@ -541,15 +569,17 @@ function findGoogleChatSendButton(editor) {
   const root = getGoogleChatComposerRoot(editor);
   if (!root) return null;
 
-  const isStandaloneRoot = root.matches(GOOGLE_CHAT_COMPOSER_ROOT_SELECTOR);
+  const isThreadRoot = root.matches(GOOGLE_CHAT_THREAD_ROOT_SELECTOR);
+  const isKnownRoot = isThreadRoot || root.matches(GOOGLE_CHAT_COMPOSER_ROOT_SELECTOR);
   const scheduleButton = root.querySelector(GOOGLE_CHAT_SCHEDULE_SEND_BUTTON_SELECTOR);
-  const candidates = Array.from(root.querySelectorAll(GOOGLE_CHAT_SEND_BUTTON_SELECTOR))
-    .filter((button) =>
+  const owned = Array.from(root.querySelectorAll(GOOGLE_CHAT_SEND_BUTTON_SELECTOR))
+    .filter(button => !isKnownRoot || getRecognizedGoogleChatRoot(button) === root);
+  // Never guess which thread send control to click, even if a duplicate is hidden.
+  if (isThreadRoot && owned.length !== 1) return null;
+  const candidates = owned.filter((button) =>
       button instanceof HTMLButtonElement &&
       button !== scheduleButton &&
       button.isConnected &&
-      (!isStandaloneRoot ||
-        button.closest(GOOGLE_CHAT_COMPOSER_ROOT_SELECTOR) === root) &&
       isElementVisible(button) &&
       !isElementDisabled(button)
     );
@@ -923,24 +953,17 @@ function dispatchSyntheticShiftEnter(textbox, shouldFocus = true) {
   scheduleControlled(() => {
     if (!textbox?.isConnected) return;
     if (shouldFocus) textbox.focus();
-    isDispatchingSyntheticEnter = true;
-    try {
-      const synthetic = new KeyboardEvent("keydown", {
-        key: "Enter",
-        code: "Enter",
-        keyCode: 13,
-        which: 13,
-        shiftKey: true,
-        bubbles: true,
-        cancelable: true
-      });
-      textbox.dispatchEvent(synthetic);
-    } finally {
-      // Prevent accidental self-recursion if future browser behavior changes.
-      scheduleControlled(() => {
-        isDispatchingSyntheticEnter = false;
-      }, 0);
-    }
+    const synthetic = new KeyboardEvent("keydown", {
+      key: "Enter",
+      code: "Enter",
+      keyCode: 13,
+      which: 13,
+      shiftKey: true,
+      bubbles: true,
+      cancelable: true
+    });
+    // The capture handler ignores untrusted events, without blocking real Enter.
+    textbox.dispatchEvent(synthetic);
   }, 0);
 }
 
@@ -2171,7 +2194,6 @@ function isFlowTrustedNativeReactShortcut(event, mode) {
 
 function handleKey(event) {
   if (!currentServiceEnabled()) return;
-  if (isDispatchingSyntheticEnter) return;
   if (isDispatchingSyntheticFlowEnter && !event.isTrusted) {
     logFlowAction("synthetic Flow Enter observed by extension capture listener", {
       key: event.key,

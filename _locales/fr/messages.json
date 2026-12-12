@@ -1,0 +1,92 @@
+{
+  "appDescription": {
+    "message": "Entrée insère un saut de ligne dans Gemini, Gemini Notebook, Google Flow, Google Chat et Chat dans Gmail."
+  },
+  "appName": {
+    "message": "Gemini Enter Key Control (by marusin)"
+  },
+  "appNameShort": {
+    "message": "Gemini Enter Key Control"
+  },
+  "detailsLabel": {
+    "message": "Détails"
+  },
+  "enableEnterControl": {
+    "message": "Activer la gestion d’Entrée"
+  },
+  "flowAccessDenied": {
+    "message": "L’autorisation a été refusée. Google Flow reste désactivé."
+  },
+  "flowAccessEnable": {
+    "message": "Activer la version actuelle de Flow"
+  },
+  "flowAccessNote": {
+    "message": "La version actuelle de Google Flow nécessite l’accès au site."
+  },
+  "flowShiftOnlyNotice": {
+    "message": "Dans Google Flow, seul Shift+Enter permet d’envoyer."
+  },
+  "flowShortcutNotice": {
+    "message": "Les raccourcis d’envoi avec Commande ne fonctionnent pas dans Google Flow."
+  },
+  "googleAiModeDenied": {
+    "message": "L’autorisation a été refusée. La recherche avec IA reste désactivée."
+  },
+  "googleAiModeEnable": {
+    "message": "Recherche Google avec IA"
+  },
+  "googleAiModeError": {
+    "message": "Impossible de modifier la recherche avec IA. Réessayez."
+  },
+  "googleAiServiceName": {
+    "message": "Recherche Google avec IA"
+  },
+  "language": {
+    "message": "Langue"
+  },
+  "languageSetting": {
+    "message": "Langue de l’interface"
+  },
+  "modeBoth": {
+    "message": "Shift+Enter / Ctrl+Enter"
+  },
+  "modeBothMac": {
+    "message": "Shift / Ctrl / Cmd + Enter"
+  },
+  "modeCmd": {
+    "message": "Cmd+Enter"
+  },
+  "modeCombo": {
+    "message": "Shift+Ctrl+Enter"
+  },
+  "modeCtrl": {
+    "message": "Ctrl+Enter"
+  },
+  "modeShift": {
+    "message": "Shift+Enter"
+  },
+  "modeShiftCmd": {
+    "message": "Shift+Cmd+Enter"
+  },
+  "otherExtensions": {
+    "message": "Voir les extensions Chrome"
+  },
+  "sendKey": {
+    "message": "Raccourci d’envoi"
+  },
+  "serviceError": {
+    "message": "Impossible de modifier les paramètres. Réessayez."
+  },
+  "servicesTitle": {
+    "message": "Services"
+  },
+  "sidePanelNotice": {
+    "message": "Compatible avec Gemini, Gemini Notebook, Google Flow, Google Chat sur le Web et Google Chat dans Gmail. Le panneau latéral Gemini du navigateur et le chat Google Meet ne sont pas pris en charge."
+  },
+  "versionLabel": {
+    "message": "Version"
+  },
+  "languageAuto": {
+    "message": "Automatique"
+  }
+}

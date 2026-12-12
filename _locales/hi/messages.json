@@ -1,0 +1,92 @@
+{
+  "appDescription": {
+    "message": "Gemini, Gemini Notebook, Google Flow, Google Chat और Gmail की चैट में Enter से नई लाइन शुरू करें।"
+  },
+  "appName": {
+    "message": "Gemini Enter Key Control (by marusin)"
+  },
+  "appNameShort": {
+    "message": "Gemini Enter Key Control"
+  },
+  "detailsLabel": {
+    "message": "विवरण"
+  },
+  "enableEnterControl": {
+    "message": "Enter नियंत्रण चालू करें"
+  },
+  "flowAccessDenied": {
+    "message": "अनुमति नहीं मिली। Google Flow बंद रहेगी।"
+  },
+  "flowAccessEnable": {
+    "message": "Flow का मौजूदा वर्शन चालू करें"
+  },
+  "flowAccessNote": {
+    "message": "Google Flow के मौजूदा वर्शन के लिए साइट की अनुमति चाहिए।"
+  },
+  "flowShiftOnlyNotice": {
+    "message": "Google Flow में भेजने के लिए सिर्फ़ Shift+Enter काम करता है।"
+  },
+  "flowShortcutNotice": {
+    "message": "Google Flow में भेजने वाले Cmd शॉर्टकट फ़िलहाल समर्थित नहीं हैं।"
+  },
+  "googleAiModeDenied": {
+    "message": "अनुमति नहीं मिली। AI खोज बंद रहेगी।"
+  },
+  "googleAiModeEnable": {
+    "message": "Google की AI खोज"
+  },
+  "googleAiModeError": {
+    "message": "AI खोज की सेटिंग नहीं बदल सकी। फिर से कोशिश करें।"
+  },
+  "googleAiServiceName": {
+    "message": "Google की AI खोज"
+  },
+  "language": {
+    "message": "भाषा"
+  },
+  "languageSetting": {
+    "message": "इंटरफ़ेस की भाषा"
+  },
+  "modeBoth": {
+    "message": "Shift+Enter / Ctrl+Enter"
+  },
+  "modeBothMac": {
+    "message": "Shift / Ctrl / Cmd + Enter"
+  },
+  "modeCmd": {
+    "message": "Cmd+Enter"
+  },
+  "modeCombo": {
+    "message": "Shift+Ctrl+Enter"
+  },
+  "modeCtrl": {
+    "message": "Ctrl+Enter"
+  },
+  "modeShift": {
+    "message": "Shift+Enter"
+  },
+  "modeShiftCmd": {
+    "message": "Shift+Cmd+Enter"
+  },
+  "otherExtensions": {
+    "message": "Chrome एक्सटेंशन देखें"
+  },
+  "sendKey": {
+    "message": "भेजने का शॉर्टकट"
+  },
+  "serviceError": {
+    "message": "सेटिंग नहीं बदल सकी। फिर से कोशिश करें।"
+  },
+  "servicesTitle": {
+    "message": "सेवाएँ"
+  },
+  "sidePanelNotice": {
+    "message": "Gemini, Gemini Notebook, Google Flow, वेब पर Google Chat और Gmail में Google Chat काम करते हैं। ब्राउज़र का Gemini साइड पैनल और Google Meet चैट समर्थित नहीं हैं।"
+  },
+  "versionLabel": {
+    "message": "वर्शन"
+  },
+  "languageAuto": {
+    "message": "अपने आप"
+  }
+}

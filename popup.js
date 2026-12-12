@@ -3,7 +3,15 @@ const DEFAULT_SETTINGS = {
   mode: "shift"
 };
 const FORCE_LANG_STORAGE_KEY = "forceLang";
-const FORCE_LANGS = ["en", "ja", "ko", "zh_CN", "zh_TW", "es", "pt_BR"];
+const FORCE_LANGS = ["en", "ja", "ko", "zh_CN", "zh_TW", "es", "pt_BR", "fr", "de", "it", "ru", "hi", "id", "vi", "th", "tr", "ar", "nl", "pl", "uk"];
+
+function applyPopupLanguage(forceLang) {
+  const browserLang = chrome.i18n.getUILanguage?.().replaceAll("-", "_");
+  const language = forceLang || FORCE_LANGS.find(code => code.toLowerCase() === browserLang?.toLowerCase()) ||
+    FORCE_LANGS.find(code => code === browserLang?.split("_")[0].toLowerCase()) || "en";
+  document.documentElement.lang = language.replaceAll("_", "-");
+  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+}
 const OTHER_EXTENSIONS_URL = "https://chromewebstore.google.com/search/(by%20marusin)?hl=ja&authuser=0";
 const CONTENT_SCRIPT_FILE = "content_script.js";
 // Local verification only. Always keep this false before publishing.
@@ -90,6 +98,9 @@ function getMessage(key, forcedMessages) {
 }
 
 function applyPopupTexts(forcedMessages, isMac) {
+  if (languageSelect) {
+    languageSelect.options[0].textContent = getMessage("languageAuto", forcedMessages);
+  }
   const appName = getMessage("appNameShort", forcedMessages);
   if (appName) {
     document.title = appName;
@@ -164,6 +175,7 @@ function renderModeOptions(isMac, selectedMode, forcedMessages) {
     radio.value = option.value;
     radio.checked = option.value === selectedMode;
 
+    text.dir = "ltr";
     text.textContent = getMessage(option.labelKey, forcedMessages);
 
     label.append(radio, " ", text);
@@ -171,25 +183,30 @@ function renderModeOptions(isMac, selectedMode, forcedMessages) {
   }
 }
 
+function inferMacFromNavigator() {
+  const nav = globalThis.navigator;
+  const hintsPlatform = nav?.userAgentData?.platform?.trim();
+  if (hintsPlatform) return /^(macOS|Mac OS|Mac)$/i.test(hintsPlatform);
+  return /^(MacIntel|MacPPC|Mac68K|Mac)$/i.test(nav?.platform?.trim() ?? "");
+}
+
 function getIsMacPlatform() {
   return new Promise((resolve) => {
-    if (FORCE_MAC_FOR_DEBUG) {
-      resolve(true);
+    const fallback = inferMacFromNavigator();
+    const runtime = globalThis.chrome?.runtime;
+    // The content script's runtime API does not expose getPlatformInfo in Chrome.
+    if (typeof runtime?.getPlatformInfo !== "function") {
+      resolve(fallback);
       return;
     }
 
-    if (typeof chrome === "undefined" || !chrome.runtime?.getPlatformInfo) {
-      resolve(false);
-      return;
+    try {
+      runtime.getPlatformInfo((info) => {
+        resolve(runtime.lastError || !info?.os ? fallback : info.os === "mac");
+      });
+    } catch {
+      resolve(fallback);
     }
-
-    chrome.runtime.getPlatformInfo((info) => {
-      if (chrome.runtime.lastError) {
-        resolve(false);
-        return;
-      }
-      resolve(info?.os === "mac");
-    });
   });
 }
 
@@ -295,6 +312,7 @@ function injectContentScriptIntoActiveTab() {
 
 async function initializePopup() {
   const forceLang = getForcedLang();
+  applyPopupLanguage(forceLang);
   const [forcedMessages, isMac] = await Promise.all([
     loadForcedMessages(forceLang),
     getIsMacPlatform()
@@ -338,8 +356,6 @@ let updateFlowModeAvailability = () => {};
 async function setupServiceControls(forcedMessages) {
   const simple = { "gemini-service-toggle": "geminiEnabled", "notebook-service-toggle": "notebookEnabled", "chat-service-toggle": "googleChatEnabled" };
   const flow = document.getElementById("flow-service-toggle");
-  const access = document.getElementById("flow-access");
-  const button = document.getElementById("flow-access-button");
   const status = document.getElementById("service-status");
   const origins = ["https://flow.google.com/*"];
   const row = document.getElementById("flow-service-row");
@@ -352,7 +368,7 @@ async function setupServiceControls(forcedMessages) {
     note.hidden = !unavailable;
     row.classList.toggle("service-unavailable", unavailable);
     row.setAttribute("aria-disabled", String(unavailable));
-    flow.disabled = button.disabled = busy || unavailable;
+    flow.disabled = busy || unavailable;
   };
   updateFlowModeAvailability = value => {
     modeRevision++;
@@ -363,10 +379,15 @@ async function setupServiceControls(forcedMessages) {
     if (area === "local" && changes.mode) updateFlowModeAvailability(changes.mode.newValue ?? "shift");
   });
   const initialRevision = modeRevision;
-
+  const flowDefaults = { flowEnabled: false, flowCurrentEnabled: false };
+  const isSelected = (stored, granted) =>
+    stored.flowEnabled === true && stored.flowCurrentEnabled === true && granted;
   const show = key => { status.textContent = key ? getMessage(key, forcedMessages) : ""; };
   try {
-    const stored = await chrome.storage.local.get({ geminiEnabled: true, notebookEnabled: true, googleChatEnabled: true, flowEnabled: true, flowCurrentEnabled: false, mode: "shift" });
+    const [stored, granted] = await Promise.all([
+      chrome.storage.local.get({ geminiEnabled: true, notebookEnabled: true, googleChatEnabled: true, ...flowDefaults, mode: "shift" }),
+      chrome.permissions.contains({ origins })
+    ]);
     for (const [id, key] of Object.entries(simple)) {
       const control = document.getElementById(id);
       control.checked = sanitizeEnabled(stored[key]);
@@ -379,52 +400,36 @@ async function setupServiceControls(forcedMessages) {
       });
     }
     if (initialRevision === modeRevision) mode = stored.mode;
-    flow.checked = sanitizeEnabled(stored.flowEnabled);
-    const granted = await chrome.permissions.contains({ origins });
-    access.hidden = !flow.checked || (stored.flowCurrentEnabled === true && granted);
+    flow.checked = isSelected(stored, granted);
     busy = false;
     renderAvailability();
   } catch { show("serviceError"); return; }
-  async function enableCurrent() {
-    if (busy || mode !== "shift") return;
-    busy = true;
-    renderAvailability();
-    show("");
-    try {
-      // Invoked directly by either ON or the access button. A denial retains
-      // the legacy service selection, with the current host explicitly inactive.
-      const granted = await chrome.permissions.request({ origins });
-      await chrome.storage.local.set({ flowEnabled: true, flowCurrentEnabled: granted });
-      flow.checked = true;
-      access.hidden = granted;
-      if (!granted) { show("flowAccessDenied"); return; }
-      const result = await chrome.runtime.sendMessage({ type: "gec-flow-sync" });
-      if (!result?.ok) throw new Error("Flow registration failed");
-    } catch {
-      await chrome.storage.local.set({ flowCurrentEnabled: false }).catch(() => {});
-      await chrome.permissions.remove({ origins }).catch(() => {});
-      const stored = await chrome.storage.local.get({ flowEnabled: true }).catch(() => null);
-      if (stored) flow.checked = sanitizeEnabled(stored.flowEnabled);
-      access.hidden = !flow.checked;
-      show("serviceError");
-    } finally { busy = false; renderAvailability(); }
-  }
-  button.addEventListener("click", enableCurrent);
+
   flow.addEventListener("click", async () => {
     if (busy || mode !== "shift") return;
-    if (flow.checked) { await enableCurrent(); return; }
+    const wanted = flow.checked;
     busy = true;
     renderAvailability();
     show("");
     try {
-      await chrome.storage.local.set({ flowEnabled: false, flowCurrentEnabled: false });
-      const result = await chrome.runtime.sendMessage({ type: "gec-flow-disable" });
-      if (!result?.ok) throw new Error("Flow disable failed");
+      // Start from the user's click without awaiting storage or any other API.
+      const granted = wanted && await chrome.permissions.request({ origins });
+      if (wanted && !granted) {
+        await chrome.storage.local.set(flowDefaults);
+        flow.checked = false;
+        show("flowAccessDenied");
+        return;
+      }
+      await chrome.storage.local.set({ flowEnabled: wanted, flowCurrentEnabled: wanted });
+      const result = await chrome.runtime.sendMessage({ type: wanted ? "gec-flow-sync" : "gec-flow-disable" });
+      if (!result?.ok) throw new Error("Flow setup failed");
+      flow.checked = wanted;
     } catch {
-      const stored = await chrome.storage.local.get({ flowEnabled: true }).catch(() => null);
-      if (stored) flow.checked = sanitizeEnabled(stored.flowEnabled);
+      await chrome.storage.local.set(flowDefaults).catch(() => {});
+      await chrome.runtime.sendMessage({ type: "gec-flow-disable" }).catch(() => {});
+      flow.checked = false;
       show("serviceError");
-    } finally { access.hidden = !flow.checked; busy = false; renderAvailability(); }
+    } finally { busy = false; renderAvailability(); }
   });
 }
 

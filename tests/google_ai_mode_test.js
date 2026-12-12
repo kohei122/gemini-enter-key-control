@@ -128,7 +128,25 @@ async function contentTests() {
     blocked(() => { element.isConnected = false; }, () => { element.isConnected = true; });
   }
   blocked(() => other.textarea.focus(), () => chat.textarea.focus(), true);
-  blocked(() => chat.textarea.setAttribute("maxlength", "1500"), () => chat.textarea.setAttribute("maxlength", "8192"), true);
+  // Google can change or omit maxlength without changing the AI Mode composer.
+  for (const limit of ["8192", "30000", "1500", null]) {
+    if (limit === null) chat.textarea.removeAttribute("maxlength");
+    else chat.textarea.setAttribute("maxlength", limit);
+    chat.textarea.value = "firstsecond";
+    chat.textarea.selectionStart = chat.textarea.selectionEnd = 5;
+    const before = chat.button.clickCount;
+    const voiceBefore = chat.voice.clickCount;
+    assert(key().prevented, String(limit) + ": Enter handled");
+    assert.strictEqual(chat.textarea.value, "first\nsecond");
+    assert.strictEqual(chat.button.clickCount, before, "plain Enter never sends");
+    assert(key({ shiftKey: true }).prevented, String(limit) + ": shortcut handled");
+    assert(key({ shiftKey: true, repeat: true }).prevented);
+    assert.strictEqual(chat.button.clickCount, before + 1, "one text send, including held key");
+    assert.strictEqual(chat.voice.clickCount, voiceBefore, "voice send untouched");
+    ctx.location.href = "https://www.google.com/search?q=test";
+    assert(!key({ shiftKey: true }).prevented, "ordinary Search untouched with any maxlength");
+    ctx.location.href = "https://www.google.com/search?udm=50";
+  }
   blocked(() => chat.textarea.setAttribute("role", "combobox"), () => chat.textarea.removeAttribute("role"), true);
   blocked(() => chat.root.setAttribute("role", "dialog"), () => chat.root.removeAttribute("role"), true);
   blocked(() => { chat.textarea.readOnly = true; }, () => { chat.textarea.readOnly = false; }, true);

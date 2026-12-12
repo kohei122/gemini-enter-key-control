@@ -1,39 +1,45 @@
 {
+  "appDescription": {
+    "message": "減少在 Gemini、Gemini Notebook（原 NotebookLM）、Google Flow、Google Chat 網頁版和 Gmail 內建 Google Chat 中因按 Enter 鍵而誤送訊息的情況。"
+  },
   "appName": {
     "message": "Gemini Enter Key Control (by marusin)"
   },
   "appNameShort": {
     "message": "Gemini Enter Key Control"
   },
-  "appDescription": {
-    "message": "減少在 Gemini、Gemini Notebook（原 NotebookLM）、Google Flow、Google Chat 網頁版和 Gmail 內建 Google Chat 中因按 Enter 鍵而誤送訊息的情況。"
+  "detailsLabel": {
+    "message": "詳細設定"
   },
   "enableEnterControl": {
     "message": "啟用 Enter 控制"
   },
-  "sendKey": {
-    "message": "送出鍵"
+  "flowAccessDenied": {
+    "message": "未授予權限。Google Flow 將維持關閉。"
   },
-  "modeShift": {
-    "message": "Shift+Enter"
+  "flowAccessEnable": {
+    "message": "啟用目前的 Flow"
   },
-  "modeCtrl": {
-    "message": "Ctrl+Enter"
+  "flowAccessNote": {
+    "message": "使用目前的 Google Flow 需要網站存取權限。"
   },
-  "modeCmd": {
-    "message": "Cmd+Enter"
+  "flowShiftOnlyNotice": {
+    "message": "Google Flow 僅在使用 Shift+Enter 時可用。"
   },
-  "modeCombo": {
-    "message": "Shift+Ctrl+Enter"
+  "flowShortcutNotice": {
+    "message": "Google Flow 目前不支援使用 Command 鍵傳送。"
   },
-  "modeShiftCmd": {
-    "message": "Shift+Cmd+Enter"
+  "googleAiModeDenied": {
+    "message": "未取得權限，AI Mode 維持關閉。"
   },
-  "modeBoth": {
-    "message": "Shift+Enter / Ctrl+Enter"
+  "googleAiModeEnable": {
+    "message": "也用於 Google AI 搜尋"
   },
-  "modeBothMac": {
-    "message": "Shift / Ctrl / Cmd + Enter"
+  "googleAiModeError": {
+    "message": "無法更新 AI Mode 設定，請再試一次。"
+  },
+  "googleAiServiceName": {
+    "message": "Google AI 搜尋"
   },
   "language": {
     "message": "語言"
@@ -41,49 +47,46 @@
   "languageSetting": {
     "message": "語言設定"
   },
-  "versionLabel": {
-    "message": "版本"
+  "modeBoth": {
+    "message": "Shift+Enter / Ctrl+Enter"
+  },
+  "modeBothMac": {
+    "message": "Shift / Ctrl / Cmd + Enter"
+  },
+  "modeCmd": {
+    "message": "Cmd+Enter"
+  },
+  "modeCombo": {
+    "message": "Shift+Ctrl+Enter"
+  },
+  "modeCtrl": {
+    "message": "Ctrl+Enter"
+  },
+  "modeShift": {
+    "message": "Shift+Enter"
+  },
+  "modeShiftCmd": {
+    "message": "Shift+Cmd+Enter"
   },
   "otherExtensions": {
     "message": "查看 Chrome 擴充功能"
   },
-  "sidePanelNotice": {
-    "message": "支援 Gemini、Gemini Notebook（原 NotebookLM）、Google Flow、Google Chat 網頁版與 Gmail 內建的 Google Chat。不支援瀏覽器內建的 Gemini 側邊面板和 Google Meet 內的聊天。"
-  },
-  "flowShortcutNotice": {
-    "message": "Google Flow 目前不支援使用 Command 鍵傳送。"
-  },
-  "googleAiModeEnable": {
-    "message": "也用於 Google AI 搜尋"
-  },
-  "googleAiModeDenied": {
-    "message": "未取得權限，AI Mode 維持關閉。"
-  },
-  "googleAiModeError": {
-    "message": "無法更新 AI Mode 設定，請再試一次。"
-  },
-  "detailsLabel": {
-    "message": "詳細設定"
-  },
-  "servicesTitle": {
-    "message": "支援的服務"
-  },
-  "googleAiServiceName": {
-    "message": "Google AI 搜尋"
-  },
-  "flowAccessNote": {
-    "message": "使用目前的 Google Flow 需要網站存取權限。"
-  },
-  "flowAccessEnable": {
-    "message": "啟用目前的 Flow"
-  },
-  "flowAccessDenied": {
-    "message": "未取得存取權限。僅啟用舊版 Flow。"
+  "sendKey": {
+    "message": "送出鍵"
   },
   "serviceError": {
     "message": "無法更新設定，請再試一次。"
   },
-  "flowShiftOnlyNotice": {
-    "message": "Google Flow 僅在使用 Shift+Enter 時可用。"
+  "servicesTitle": {
+    "message": "支援的服務"
+  },
+  "sidePanelNotice": {
+    "message": "支援 Gemini、Gemini Notebook（原 NotebookLM）、Google Flow、Google Chat 網頁版與 Gmail 內建的 Google Chat。不支援瀏覽器內建的 Gemini 側邊面板和 Google Meet 內的聊天。"
+  },
+  "versionLabel": {
+    "message": "版本"
+  },
+  "languageAuto": {
+    "message": "自動"
   }
 }

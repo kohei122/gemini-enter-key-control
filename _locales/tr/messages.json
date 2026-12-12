@@ -1,0 +1,92 @@
+{
+  "appDescription": {
+    "message": "Gemini, Gemini Notebook, Google Flow, Google Chat ve Gmail’deki Chat’te Enter ile yeni satıra geçin."
+  },
+  "appName": {
+    "message": "Gemini Enter Key Control (by marusin)"
+  },
+  "appNameShort": {
+    "message": "Gemini Enter Key Control"
+  },
+  "detailsLabel": {
+    "message": "Ayrıntılar"
+  },
+  "enableEnterControl": {
+    "message": "Enter denetimini etkinleştir"
+  },
+  "flowAccessDenied": {
+    "message": "İzin verilmedi. Google Flow kapalı kalır."
+  },
+  "flowAccessEnable": {
+    "message": "Güncel Flow’u etkinleştir"
+  },
+  "flowAccessNote": {
+    "message": "Google Flow’un güncel sürümü için site erişimi gerekir."
+  },
+  "flowShiftOnlyNotice": {
+    "message": "Google Flow’da göndermek için yalnızca Shift+Enter kullanılabilir."
+  },
+  "flowShortcutNotice": {
+    "message": "Cmd içeren gönderme kısayolları şu anda Google Flow’da desteklenmiyor."
+  },
+  "googleAiModeDenied": {
+    "message": "İzin verilmedi. Yapay zekâ destekli arama kapalı kalır."
+  },
+  "googleAiModeEnable": {
+    "message": "Yapay zekâ destekli Google Arama"
+  },
+  "googleAiModeError": {
+    "message": "Yapay zekâ destekli arama ayarı değiştirilemedi. Tekrar deneyin."
+  },
+  "googleAiServiceName": {
+    "message": "Yapay zekâ destekli Google Arama"
+  },
+  "language": {
+    "message": "Dil"
+  },
+  "languageSetting": {
+    "message": "Arayüz dili"
+  },
+  "modeBoth": {
+    "message": "Shift+Enter / Ctrl+Enter"
+  },
+  "modeBothMac": {
+    "message": "Shift / Ctrl / Cmd + Enter"
+  },
+  "modeCmd": {
+    "message": "Cmd+Enter"
+  },
+  "modeCombo": {
+    "message": "Shift+Ctrl+Enter"
+  },
+  "modeCtrl": {
+    "message": "Ctrl+Enter"
+  },
+  "modeShift": {
+    "message": "Shift+Enter"
+  },
+  "modeShiftCmd": {
+    "message": "Shift+Cmd+Enter"
+  },
+  "otherExtensions": {
+    "message": "Chrome uzantılarını görüntüle"
+  },
+  "sendKey": {
+    "message": "Gönderme kısayolu"
+  },
+  "serviceError": {
+    "message": "Ayarlar değiştirilemedi. Tekrar deneyin."
+  },
+  "servicesTitle": {
+    "message": "Hizmetler"
+  },
+  "sidePanelNotice": {
+    "message": "Gemini, Gemini Notebook, Google Flow, web’de Google Chat ve Gmail içindeki Google Chat desteklenir. Tarayıcıdaki Gemini yan paneli ve Google Meet sohbeti desteklenmez."
+  },
+  "versionLabel": {
+    "message": "Sürüm"
+  },
+  "languageAuto": {
+    "message": "Otomatik"
+  }
+}

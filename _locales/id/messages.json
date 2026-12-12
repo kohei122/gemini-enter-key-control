@@ -1,0 +1,92 @@
+{
+  "appDescription": {
+    "message": "Gunakan Enter untuk baris baru di Gemini, Gemini Notebook, Google Flow, Google Chat, serta Chat di Gmail."
+  },
+  "appName": {
+    "message": "Gemini Enter Key Control (by marusin)"
+  },
+  "appNameShort": {
+    "message": "Gemini Enter Key Control"
+  },
+  "detailsLabel": {
+    "message": "Detail"
+  },
+  "enableEnterControl": {
+    "message": "Aktifkan kontrol Enter"
+  },
+  "flowAccessDenied": {
+    "message": "Izin ditolak. Google Flow tetap nonaktif."
+  },
+  "flowAccessEnable": {
+    "message": "Aktifkan versi Flow saat ini"
+  },
+  "flowAccessNote": {
+    "message": "Versi Google Flow saat ini memerlukan akses ke situs."
+  },
+  "flowShiftOnlyNotice": {
+    "message": "Di Google Flow, hanya Shift+Enter yang dapat digunakan untuk mengirim."
+  },
+  "flowShortcutNotice": {
+    "message": "Pintasan kirim dengan tombol Cmd belum didukung di Google Flow."
+  },
+  "googleAiModeDenied": {
+    "message": "Izin ditolak. Penelusuran AI tetap nonaktif."
+  },
+  "googleAiModeEnable": {
+    "message": "Penelusuran Google dengan AI"
+  },
+  "googleAiModeError": {
+    "message": "Setelan penelusuran AI tidak dapat diubah. Coba lagi."
+  },
+  "googleAiServiceName": {
+    "message": "Penelusuran Google dengan AI"
+  },
+  "language": {
+    "message": "Bahasa"
+  },
+  "languageSetting": {
+    "message": "Bahasa antarmuka"
+  },
+  "modeBoth": {
+    "message": "Shift+Enter / Ctrl+Enter"
+  },
+  "modeBothMac": {
+    "message": "Shift / Ctrl / Cmd + Enter"
+  },
+  "modeCmd": {
+    "message": "Cmd+Enter"
+  },
+  "modeCombo": {
+    "message": "Shift+Ctrl+Enter"
+  },
+  "modeCtrl": {
+    "message": "Ctrl+Enter"
+  },
+  "modeShift": {
+    "message": "Shift+Enter"
+  },
+  "modeShiftCmd": {
+    "message": "Shift+Cmd+Enter"
+  },
+  "otherExtensions": {
+    "message": "Lihat ekstensi Chrome"
+  },
+  "sendKey": {
+    "message": "Pintasan kirim"
+  },
+  "serviceError": {
+    "message": "Setelan tidak dapat diubah. Coba lagi."
+  },
+  "servicesTitle": {
+    "message": "Layanan"
+  },
+  "sidePanelNotice": {
+    "message": "Mendukung Gemini, Gemini Notebook, Google Flow, Google Chat di web, dan Google Chat di Gmail. Panel samping Gemini di browser dan chat Google Meet tidak didukung."
+  },
+  "versionLabel": {
+    "message": "Versi"
+  },
+  "languageAuto": {
+    "message": "Otomatis"
+  }
+}

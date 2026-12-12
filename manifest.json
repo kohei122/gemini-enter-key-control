@@ -1,62 +1,69 @@
 {
-  "manifest_version": 3,
-  "default_locale": "en",
-  "name": "__MSG_appName__",
-  "version": "1.6.7",
-  "description": "__MSG_appDescription__",
-  "icons": {
-    "16": "icon16.png",
-    "48": "icon48.png",
-    "128": "icon128.png"
-  },
-  "permissions": [
-    "storage",
-    "activeTab",
-    "scripting"
-  ],
-  "optional_host_permissions": ["https://www.google.com/*", "https://flow.google.com/*"],
-  "background": { "service_worker": "service_worker.js" },
   "action": {
-    "default_title": "__MSG_appName__",
-    "default_popup": "popup.html",
     "default_icon": {
+      "128": "icon128.png",
       "16": "icon16.png",
-      "48": "icon48.png",
-      "128": "icon128.png"
-    }
+      "48": "icon48.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "__MSG_appName__"
+  },
+  "background": {
+    "service_worker": "service_worker.js"
   },
   "content_scripts": [
     {
-      "matches": [
-        "https://labs.google/fx/*"
-      ],
       "js": [
         "flow_main_world.js"
+      ],
+      "matches": [
+        "https://labs.google/fx/*"
       ],
       "run_at": "document_start",
       "world": "MAIN"
     },
     {
+      "js": [
+        "content_script.js"
+      ],
       "matches": [
         "https://gemini.google.com/*",
         "https://notebook.google.com/*",
         "https://notebooklm.google.com/*",
         "https://labs.google/fx/*"
       ],
-      "js": [
-        "content_script.js"
-      ],
       "run_at": "document_idle"
     },
     {
-      "matches": [
-        "https://chat.google.com/*"
-      ],
+      "all_frames": true,
       "js": [
         "content_script.js"
       ],
-      "run_at": "document_idle",
-      "all_frames": true
+      "matches": [
+        "https://chat.google.com/*"
+      ],
+      "run_at": "document_idle"
     }
-  ]
+  ],
+  "default_locale": "en",
+  "description": "__MSG_appDescription__",
+  "icons": {
+    "128": "icon128.png",
+    "16": "icon16.png",
+    "48": "icon48.png"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoWLKdi7grAkmy08JYc2XU9co9X8gjwp3czqsMxqcgycH+N0CGIV5BTJjfPteZRIIfRpmbOmMzmGqjYfHS4gHAZ/lx/9rJojsQlJ62iG+YOY2H4dA5T1LkKZ23wsIzkT7pbqJqVwVjjgUGdaUbkSY4Cn5PSClc/yXGsNp+r9LGqpinoxateDXLfN8Ndm6FqcOs/eutl57f4V50Y6R2vDlIGobDQZJw3Bh3H5F4E5tyC63Cp8TuOkBhVGciJPjswAZ4gOuDxixVWGbvqWvID+enAVLa6Whdu0+BQVvZE8WYP61VFr6ls8aS24ed0U3s/Wb9H+1ne6uUfpNLg2DHlTToQIDAQAB",
+  "manifest_version": 3,
+  "name": "__MSG_appName__",
+  "optional_host_permissions": [
+    "https://www.google.com/*",
+    "https://flow.google.com/*"
+  ],
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "update_url": "https://clients2.google.com/service/update2/crx",
+  "version": "1.6.12"
 }

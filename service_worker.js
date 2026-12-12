@@ -17,7 +17,7 @@ function registrationMatches(actual, expected) {
 async function readServiceState(service) {
   const [stored, granted, platform, scripts] = await Promise.all([
     chrome.storage.local.get({ enabled: true, mode: "shift", [service.key]: false,
-      ...(service.parent ? { [service.parent]: true } : {}) }),
+      ...(service.parent ? { [service.parent]: false } : {}) }),
     chrome.permissions.contains({ origins: [service.origin] }),
     chrome.runtime.getPlatformInfo(),
     chrome.scripting.getRegisteredContentScripts({ ids: [service.id] })
@@ -35,8 +35,8 @@ async function notifyService(service) {
 async function reconcileService(service, inject = false) {
   const state = await readServiceState(service);
   if (!state.granted) {
-    const stored = await chrome.storage.local.get({ [service.key]: false });
-    if (stored[service.key] === true) await chrome.storage.local.set({ [service.key]: false });
+    const stored = await chrome.storage.local.get({ [service.key]: false, ...(service.parent ? { [service.parent]: false } : {}) });
+    if (stored[service.key] === true || (service.parent && enabledValue(stored[service.parent]))) { await chrome.storage.local.set({ [service.key]: false, ...(service.parent ? { [service.parent]: false } : {}) }); }
   }
   const scripts = await chrome.scripting.getRegisteredContentScripts({ ids: [service.id] });
   const wanted = state.enabled && state.selected && state.granted;

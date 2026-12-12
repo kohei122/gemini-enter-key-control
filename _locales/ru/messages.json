@@ -1,0 +1,92 @@
+{
+  "appDescription": {
+    "message": "Enter вставляет новую строку в Gemini, Gemini Notebook, Google Flow, Google Chat и чате Gmail."
+  },
+  "appName": {
+    "message": "Gemini Enter Key Control (by marusin)"
+  },
+  "appNameShort": {
+    "message": "Gemini Enter Key Control"
+  },
+  "detailsLabel": {
+    "message": "Подробнее"
+  },
+  "enableEnterControl": {
+    "message": "Включить управление Enter"
+  },
+  "flowAccessDenied": {
+    "message": "Разрешение не предоставлено. Google Flow остаётся выключенным."
+  },
+  "flowAccessEnable": {
+    "message": "Включить текущую версию Flow"
+  },
+  "flowAccessNote": {
+    "message": "Текущей версии Google Flow требуется доступ к сайту."
+  },
+  "flowShiftOnlyNotice": {
+    "message": "В Google Flow для отправки доступно только сочетание Shift+Enter."
+  },
+  "flowShortcutNotice": {
+    "message": "В Google Flow пока нельзя отправлять сообщения сочетаниями с клавишей Cmd."
+  },
+  "googleAiModeDenied": {
+    "message": "Разрешение не предоставлено. Поиск с ИИ остаётся выключенным."
+  },
+  "googleAiModeEnable": {
+    "message": "Поиск Google с ИИ"
+  },
+  "googleAiModeError": {
+    "message": "Не удалось изменить настройку поиска с ИИ. Попробуйте ещё раз."
+  },
+  "googleAiServiceName": {
+    "message": "Поиск Google с ИИ"
+  },
+  "language": {
+    "message": "Язык"
+  },
+  "languageSetting": {
+    "message": "Язык интерфейса"
+  },
+  "modeBoth": {
+    "message": "Shift+Enter / Ctrl+Enter"
+  },
+  "modeBothMac": {
+    "message": "Shift / Ctrl / Cmd + Enter"
+  },
+  "modeCmd": {
+    "message": "Cmd+Enter"
+  },
+  "modeCombo": {
+    "message": "Shift+Ctrl+Enter"
+  },
+  "modeCtrl": {
+    "message": "Ctrl+Enter"
+  },
+  "modeShift": {
+    "message": "Shift+Enter"
+  },
+  "modeShiftCmd": {
+    "message": "Shift+Cmd+Enter"
+  },
+  "otherExtensions": {
+    "message": "Посмотреть расширения Chrome"
+  },
+  "sendKey": {
+    "message": "Сочетание для отправки"
+  },
+  "serviceError": {
+    "message": "Не удалось изменить настройки. Попробуйте ещё раз."
+  },
+  "servicesTitle": {
+    "message": "Сервисы"
+  },
+  "sidePanelNotice": {
+    "message": "Поддерживаются Gemini, Gemini Notebook, Google Flow, Google Chat в браузере и Google Chat в Gmail. Боковая панель Gemini в браузере и чат Google Meet не поддерживаются."
+  },
+  "versionLabel": {
+    "message": "Версия"
+  },
+  "languageAuto": {
+    "message": "Автоматически"
+  }
+}

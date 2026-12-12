@@ -1,0 +1,92 @@
+{
+  "appDescription": {
+    "message": "ใช้ Enter เพื่อขึ้นบรรทัดใหม่ใน Gemini, Gemini Notebook, Google Flow, Google Chat และ Chat ใน Gmail"
+  },
+  "appName": {
+    "message": "Gemini Enter Key Control (by marusin)"
+  },
+  "appNameShort": {
+    "message": "Gemini Enter Key Control"
+  },
+  "detailsLabel": {
+    "message": "รายละเอียด"
+  },
+  "enableEnterControl": {
+    "message": "เปิดใช้การควบคุมปุ่ม Enter"
+  },
+  "flowAccessDenied": {
+    "message": "ไม่ได้รับสิทธิ์ Google Flowจะยังปิดอยู่"
+  },
+  "flowAccessEnable": {
+    "message": "เปิดใช้ Flow เวอร์ชันปัจจุบัน"
+  },
+  "flowAccessNote": {
+    "message": "Google Flow เวอร์ชันปัจจุบันต้องได้รับสิทธิ์เข้าถึงเว็บไซต์"
+  },
+  "flowShiftOnlyNotice": {
+    "message": "ใน Google Flow ใช้ Shift+Enter เพื่อส่งได้เท่านั้น"
+  },
+  "flowShortcutNotice": {
+    "message": "ขณะนี้ Google Flow ไม่รองรับปุ่มลัดส่งที่ใช้ Cmd"
+  },
+  "googleAiModeDenied": {
+    "message": "ไม่ได้รับสิทธิ์ การค้นหาด้วย AI จะยังปิดอยู่"
+  },
+  "googleAiModeEnable": {
+    "message": "การค้นหาของ Google ด้วย AI"
+  },
+  "googleAiModeError": {
+    "message": "เปลี่ยนการตั้งค่าการค้นหาด้วย AI ไม่ได้ โปรดลองอีกครั้ง"
+  },
+  "googleAiServiceName": {
+    "message": "การค้นหาของ Google ด้วย AI"
+  },
+  "language": {
+    "message": "ภาษา"
+  },
+  "languageSetting": {
+    "message": "ภาษาที่แสดง"
+  },
+  "modeBoth": {
+    "message": "Shift+Enter / Ctrl+Enter"
+  },
+  "modeBothMac": {
+    "message": "Shift / Ctrl / Cmd + Enter"
+  },
+  "modeCmd": {
+    "message": "Cmd+Enter"
+  },
+  "modeCombo": {
+    "message": "Shift+Ctrl+Enter"
+  },
+  "modeCtrl": {
+    "message": "Ctrl+Enter"
+  },
+  "modeShift": {
+    "message": "Shift+Enter"
+  },
+  "modeShiftCmd": {
+    "message": "Shift+Cmd+Enter"
+  },
+  "otherExtensions": {
+    "message": "ดูส่วนขยาย Chrome"
+  },
+  "sendKey": {
+    "message": "ปุ่มลัดสำหรับส่ง"
+  },
+  "serviceError": {
+    "message": "เปลี่ยนการตั้งค่าไม่ได้ โปรดลองอีกครั้ง"
+  },
+  "servicesTitle": {
+    "message": "บริการ"
+  },
+  "sidePanelNotice": {
+    "message": "รองรับ Gemini, Gemini Notebook, Google Flow, Google Chat บนเว็บ และ Google Chat ใน Gmail แต่ไม่รองรับแผงด้านข้าง Gemini ของเบราว์เซอร์และแชทใน Google Meet"
+  },
+  "versionLabel": {
+    "message": "เวอร์ชัน"
+  },
+  "languageAuto": {
+    "message": "อัตโนมัติ"
+  }
+}

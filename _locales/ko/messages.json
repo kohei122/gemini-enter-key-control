@@ -1,39 +1,45 @@
 {
+  "appDescription": {
+    "message": "Gemini, Gemini Notebook(이전 NotebookLM), Google Flow, Google Chat 웹 버전 및 Gmail의 Google Chat에서 Enter 키로 인한 실수 전송을 줄입니다."
+  },
   "appName": {
     "message": "Gemini Enter Key Control (by marusin)"
   },
   "appNameShort": {
     "message": "Gemini Enter Key Control"
   },
-  "appDescription": {
-    "message": "Gemini, Gemini Notebook(이전 NotebookLM), Google Flow, Google Chat 웹 버전 및 Gmail의 Google Chat에서 Enter 키로 인한 실수 전송을 줄입니다."
+  "detailsLabel": {
+    "message": "상세 설정"
   },
   "enableEnterControl": {
     "message": "Enter 제어 활성화"
   },
-  "sendKey": {
-    "message": "전송 키"
+  "flowAccessDenied": {
+    "message": "권한이 부여되지 않았습니다. Google Flow는 꺼진 상태로 유지됩니다."
   },
-  "modeShift": {
-    "message": "Shift+Enter"
+  "flowAccessEnable": {
+    "message": "현재 Flow 활성화"
   },
-  "modeCtrl": {
-    "message": "Ctrl+Enter"
+  "flowAccessNote": {
+    "message": "현재 Google Flow를 사용하려면 사이트 접근 권한이 필요합니다."
   },
-  "modeCmd": {
-    "message": "Cmd+Enter"
+  "flowShiftOnlyNotice": {
+    "message": "Google Flow는 Shift+Enter인 경우에만 사용할 수 있습니다."
   },
-  "modeCombo": {
-    "message": "Shift+Ctrl+Enter"
+  "flowShortcutNotice": {
+    "message": "Google Flow에서는 현재 Command 키를 사용한 전송을 지원하지 않습니다."
   },
-  "modeShiftCmd": {
-    "message": "Shift+Cmd+Enter"
+  "googleAiModeDenied": {
+    "message": "권한이 허용되지 않아 AI Mode가 꺼진 상태로 유지됩니다."
   },
-  "modeBoth": {
-    "message": "Shift+Enter / Ctrl+Enter"
+  "googleAiModeEnable": {
+    "message": "Google AI 검색에서도 사용"
   },
-  "modeBothMac": {
-    "message": "Shift / Ctrl / Cmd + Enter"
+  "googleAiModeError": {
+    "message": "AI Mode 설정을 변경하지 못했습니다. 다시 시도해 주세요."
+  },
+  "googleAiServiceName": {
+    "message": "Google AI 검색"
   },
   "language": {
     "message": "언어"
@@ -41,49 +47,46 @@
   "languageSetting": {
     "message": "언어 설정"
   },
-  "versionLabel": {
-    "message": "버전"
+  "modeBoth": {
+    "message": "Shift+Enter / Ctrl+Enter"
+  },
+  "modeBothMac": {
+    "message": "Shift / Ctrl / Cmd + Enter"
+  },
+  "modeCmd": {
+    "message": "Cmd+Enter"
+  },
+  "modeCombo": {
+    "message": "Shift+Ctrl+Enter"
+  },
+  "modeCtrl": {
+    "message": "Ctrl+Enter"
+  },
+  "modeShift": {
+    "message": "Shift+Enter"
+  },
+  "modeShiftCmd": {
+    "message": "Shift+Cmd+Enter"
   },
   "otherExtensions": {
     "message": "Chrome 확장 보기"
   },
-  "sidePanelNotice": {
-    "message": "Gemini, Gemini Notebook(이전 NotebookLM), Google Flow, Google Chat 웹 버전과 Gmail의 Google Chat을 지원합니다. 브라우저 내장 Gemini 사이드 패널과 Google Meet 채팅은 지원하지 않습니다."
-  },
-  "flowShortcutNotice": {
-    "message": "Google Flow에서는 현재 Command 키를 사용한 전송을 지원하지 않습니다."
-  },
-  "googleAiModeEnable": {
-    "message": "Google AI 검색에서도 사용"
-  },
-  "googleAiModeDenied": {
-    "message": "권한이 허용되지 않아 AI Mode가 꺼진 상태로 유지됩니다."
-  },
-  "googleAiModeError": {
-    "message": "AI Mode 설정을 변경하지 못했습니다. 다시 시도해 주세요."
-  },
-  "detailsLabel": {
-    "message": "상세 설정"
-  },
-  "servicesTitle": {
-    "message": "지원 서비스"
-  },
-  "googleAiServiceName": {
-    "message": "Google AI 검색"
-  },
-  "flowAccessNote": {
-    "message": "현재 Google Flow를 사용하려면 사이트 접근 권한이 필요합니다."
-  },
-  "flowAccessEnable": {
-    "message": "현재 Flow 활성화"
-  },
-  "flowAccessDenied": {
-    "message": "접근이 허용되지 않았습니다. 기존 Flow만 활성화됩니다."
+  "sendKey": {
+    "message": "전송 키"
   },
   "serviceError": {
     "message": "설정을 변경하지 못했습니다. 다시 시도해 주세요."
   },
-  "flowShiftOnlyNotice": {
-    "message": "Google Flow는 Shift+Enter인 경우에만 사용할 수 있습니다."
+  "servicesTitle": {
+    "message": "지원 서비스"
+  },
+  "sidePanelNotice": {
+    "message": "Gemini, Gemini Notebook(이전 NotebookLM), Google Flow, Google Chat 웹 버전과 Gmail의 Google Chat을 지원합니다. 브라우저 내장 Gemini 사이드 패널과 Google Meet 채팅은 지원하지 않습니다."
+  },
+  "versionLabel": {
+    "message": "버전"
+  },
+  "languageAuto": {
+    "message": "자동"
   }
 }

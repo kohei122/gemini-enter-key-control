@@ -389,7 +389,7 @@ function createContentContext() {
     chrome: {
       runtime: { lastError: null, getPlatformInfo(callback) { callback({ os: "win" }); } },
       storage: {
-        local: { get(defaults, callback) { callback(defaults === null ? { enabled: true, mode: "shift" } : defaults); } },
+        local: { get(defaults, callback) { callback(defaults === null ? { enabled: true, mode: "shift", flowEnabled: true } : defaults); } },
         onChanged: { addListener() {} }
       }
     },
@@ -430,8 +430,7 @@ globalThis.__test = {
   isNotebookHost, getNotebookLmChatTextarea, findNotebookLmSendButton,
   isGoogleChatHost, isGoogleChatEditor, getGoogleChatComposer,
   getGoogleChatComposerRoot, findGoogleChatSendButton,
-  shouldBypassGoogleChatEnter, isEmbeddedGoogleChatFrame,
-  isSyntheticEnterDispatchActive: () => isDispatchingSyntheticEnter
+  shouldBypassGoogleChatEnter, isEmbeddedGoogleChatFrame
 };
 globalThis.__setTestSettings = (mode, isMac) => {
   rawStoredSettings = { enabled: true, mode };
@@ -1053,13 +1052,6 @@ globalThis.__setTestSettings = (mode, isMac) => {
   chatKeys.editor.addEventListener("keydown", (event) => {
     if (event.shiftKey === true && event.isTrusted === false) syntheticLineBreaks += 1;
   });
-  const waitForSyntheticEnterGuard = async () => {
-    for (let attempt = 0; attempt < 20; attempt += 1) {
-      if (!api.isSyntheticEnterDispatchActive()) return;
-      await new Promise((resolve) => setTimeout(resolve, 5));
-    }
-    assert.fail("synthetic Enter re-entry guard did not clear");
-  };
   const chatEvent = (modifiers = {}, overrides = {}) => {
     let prevented = 0;
     let propagationStops = 0;
@@ -1128,7 +1120,6 @@ globalThis.__setTestSettings = (mode, isMac) => {
   const embeddedPlainEnter = chatEvent({}, { target: embeddedChat.editor });
   api.handleKey(embeddedPlainEnter.event);
   await new Promise((resolve) => setTimeout(resolve, 5));
-  await waitForSyntheticEnterGuard();
   assert.strictEqual(embeddedSyntheticLineBreaks, 1);
   assert.strictEqual(embeddedPlainEnter.prevented, 1);
 
@@ -1137,7 +1128,6 @@ globalThis.__setTestSettings = (mode, isMac) => {
   const plainChatEnter = chatEvent();
   api.handleKey(plainChatEnter.event);
   await new Promise((resolve) => setTimeout(resolve, 5));
-  await waitForSyntheticEnterGuard();
   assert.strictEqual(syntheticLineBreaks, 1);
   assert.strictEqual(plainChatEnter.prevented, 1);
 
@@ -1145,13 +1135,11 @@ globalThis.__setTestSettings = (mode, isMac) => {
   const nonSelectedChat = chatEvent({ ctrlKey: true });
   api.handleKey(nonSelectedChat.event);
   await new Promise((resolve) => setTimeout(resolve, 5));
-  await waitForSyntheticEnterGuard();
   assert.strictEqual(chatKeys.sendButton.clickCount, clicksBeforeNonSelectedChat);
   assert.strictEqual(syntheticLineBreaks, 2);
   const altChat = chatEvent({ altKey: true });
   api.handleKey(altChat.event);
   await new Promise((resolve) => setTimeout(resolve, 5));
-  await waitForSyntheticEnterGuard();
   assert.strictEqual(chatKeys.sendButton.clickCount, clicksBeforeNonSelectedChat);
   assert.strictEqual(syntheticLineBreaks, 3);
 
@@ -1161,6 +1149,29 @@ globalThis.__setTestSettings = (mode, isMac) => {
   assert.strictEqual(chatKeys.sendButton.clickCount, clicksBeforeNonSelectedChat);
   assert.strictEqual(syntheticLineBreaks, 3);
   assert.strictEqual(repeatedChat.prevented, 1);
+
+  // Run the first deferred newline, then deliver a second physical Enter before
+  // any subsequently queued task. Both should be handled, not fall through to native send.
+  const pendingNewlines = [];
+  const originalSetTimeout = context.setTimeout;
+  context.setTimeout = (callback) => pendingNewlines.push(callback);
+  try {
+    const before = syntheticLineBreaks;
+    const first = chatEvent();
+    api.handleKey(first.event);
+    assert.strictEqual(first.prevented, 1);
+    assert.strictEqual(pendingNewlines.length, 1);
+    pendingNewlines.shift()();
+    assert.strictEqual(syntheticLineBreaks, before + 1);
+    const second = chatEvent();
+    api.handleKey(second.event);
+    assert.strictEqual(second.prevented, 1, "second real Enter must not fall through to native send");
+    assert.strictEqual(second.propagationStops, 1);
+    while (pendingNewlines.length) pendingNewlines.shift()();
+    assert.strictEqual(syntheticLineBreaks, before + 2);
+  } finally {
+    context.setTimeout = originalSetTimeout;
+  }
 
   const untrustedChat = chatEvent({ shiftKey: true }, { isTrusted: false });
   api.handleKey(untrustedChat.event);
@@ -1256,7 +1267,7 @@ function verifyManifestScope() {
       .filter((match) => match === "https://chat.google.com/*").length,
     1
   );
-  assert.strictEqual(manifest.version, "1.6.7");
+  assert.strictEqual(manifest.version, require("../package.json").version);
   assert.strictEqual(Object.hasOwn(manifest, "host_permissions"), false);
   assert.strictEqual(Object.hasOwn(manifest, "web_accessible_resources"), false);
   assert(!manifest.content_scripts

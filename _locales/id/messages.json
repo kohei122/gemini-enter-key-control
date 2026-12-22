@@ -1,6 +1,6 @@
 {
   "appDescription": {
-    "message": "Gunakan Enter untuk baris baru di Gemini, Gemini Notebook, Google Flow, Google Chat, serta Chat di Gmail."
+    "message": "Baris baru dengan Enter di Gemini, Gemini Enterprise, Gemini Notebook, Google Chat, Google Flow, dan mode AI Google Search."
   },
   "appName": {
     "message": "Gemini Enter Key Control (by marusin)"

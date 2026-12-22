@@ -1,6 +1,6 @@
 {
   "appDescription": {
-    "message": "Use Enter para criar novas linhas no Gemini, Gemini Notebook, Google Flow, Google Chat e Chat dentro do Gmail."
+    "message": "Use Enter para quebrar linhas no Gemini, Gemini Enterprise, Gemini Notebook, Google Chat, Google Flow e Modo IA da Busca Google."
   },
   "appName": {
     "message": "Gemini Enter Key Control (by marusin)"

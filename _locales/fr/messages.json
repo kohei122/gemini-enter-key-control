@@ -1,6 +1,6 @@
 {
   "appDescription": {
-    "message": "Entrée insère un saut de ligne dans Gemini, Gemini Notebook, Google Flow, Google Chat et Chat dans Gmail."
+    "message": "Entrée : saut de ligne dans Gemini, Gemini Enterprise, Gemini Notebook, Google Chat, Google Flow et la recherche Google en mode IA."
   },
   "appName": {
     "message": "Gemini Enter Key Control (by marusin)"

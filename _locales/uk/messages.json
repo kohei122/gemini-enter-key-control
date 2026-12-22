@@ -1,6 +1,6 @@
 {
   "appDescription": {
-    "message": "Enter додає новий рядок у Gemini, Gemini Notebook, Google Flow, Google Chat і чаті Gmail."
+    "message": "Enter додає новий рядок у Gemini, Gemini Enterprise, Gemini Notebook, Google Chat, Google Flow і режимі ШІ пошуку Google."
   },
   "appName": {
     "message": "Gemini Enter Key Control (by marusin)"

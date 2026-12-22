@@ -1,6 +1,6 @@
 {
   "appDescription": {
-    "message": "Use Enter for new lines in Gemini, Gemini Notebook, Google Flow, Google Chat, and Chat inside Gmail."
+    "message": "Enter adds new lines in Gemini, Gemini Enterprise, Gemini Notebook (NotebookLM), Google Chat, Google Flow and Google Search AI Mode."
   },
   "appName": {
     "message": "Gemini Enter Key Control (by marusin)"

@@ -1,6 +1,6 @@
 {
   "appDescription": {
-    "message": "Mit Enter eine neue Zeile in Gemini, Gemini Notebook, Google Flow, Google Chat und Chat in Gmail beginnen."
+    "message": "Zeilenumbruch per Enter in Gemini, Gemini Enterprise, Gemini Notebook, Google Chat, Google Flow und im KI-Modus der Google-Suche."
   },
   "appName": {
     "message": "Gemini Enter Key Control (by marusin)"

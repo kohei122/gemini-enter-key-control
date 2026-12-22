@@ -1,6 +1,6 @@
 {
   "appDescription": {
-    "message": "ใช้ Enter เพื่อขึ้นบรรทัดใหม่ใน Gemini, Gemini Notebook, Google Flow, Google Chat และ Chat ใน Gmail"
+    "message": "ใช้ Enter ขึ้นบรรทัดใหม่ใน Gemini, Gemini Enterprise, Gemini Notebook, Google Chat, Google Flow และโหมด AI ของ Google Search"
   },
   "appName": {
     "message": "Gemini Enter Key Control (by marusin)"

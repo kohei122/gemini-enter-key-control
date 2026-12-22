@@ -1,6 +1,6 @@
 {
   "appDescription": {
-    "message": "减少在 Gemini、Gemini Notebook（原 NotebookLM）、Google Flow、Google Chat 网页版和 Gmail 内置 Google Chat 中因按 Enter 键而误发送的情况。"
+    "message": "在 Gemini、Gemini Enterprise、Gemini Notebook（原 NotebookLM）、Google Chat、Google Flow 和 Google 搜索 AI 模式中，按 Enter 键换行，减少误发送。"
   },
   "appName": {
     "message": "Gemini Enter Key Control (by marusin)"

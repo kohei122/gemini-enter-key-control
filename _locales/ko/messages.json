@@ -1,6 +1,6 @@
 {
   "appDescription": {
-    "message": "Gemini, Gemini Notebook(이전 NotebookLM), Google Flow, Google Chat 웹 버전 및 Gmail의 Google Chat에서 Enter 키로 인한 실수 전송을 줄입니다."
+    "message": "Gemini, Gemini Enterprise, Gemini Notebook(구 NotebookLM), Google Chat, Google Flow, Google 검색 AI 모드에서 Enter로 줄바꿈해 실수로 전송하는 일을 줄입니다."
   },
   "appName": {
     "message": "Gemini Enter Key Control (by marusin)"

@@ -170,3 +170,18 @@ npm ci/Chromium installはCIのsetup責務とし、Runner中には導入しな�
 PlaywrightをChatGPTと揃えているため、同一Windows jobへの配置を想定できる。
 正式commit/push後に検証済みSHAをOops CIへ登録し、実runで確認する。
 Mock DOM成功はStore公開承認やFlowの本番互換性の証明ではない。
+
+## Google Flow の設計・検証履歴（GEKC-FLOW-01-01〜01-04、2026-12-22）
+
+- **旧 Flow（labs.google/fx）と現行 Flow（flow.google.com）を分ける。** 旧 URL には既存の MAIN world スクリプト（flow_main_world.js）と content_script.js があり、その当時の入力構造・キー判定を扱う。現行のプロジェクト画面は任意のホスト権限で google_flow_current.js を独立登録する。旧版で使えた組み合わせや Mac 対応を現行版へ外挿しない。
+- **現行の取得と送信。** 2026-12-22 の実 DOM では flow-base-prompt-box 内の flow-rich-text-editor に表示中の編集可能な ProseMirror が1個、明示的な button[type=submit] が1個。空欄・入力・消去で生成ボタンは無効・有効・無効。ボタンに form の関連付けや form 祖先がなく、requestSubmit() に置き換えられるフォームがない。入力欄自身にフォーカスがあり候補が一意な場合だけ扱う。
+- **現行キー経路。** 通常 Enter は送信せず、合成の Shift+Enter を編集欄に渡して ProseMirror に改行させる。実 Shift+Enter では有効な生成ボタンへ同期的にフォーカスを移し、元のキーのブラウザ標準動作に任せる。合成クリックで送信せず、IME・長押し・候補不明時のガードは既存のまま。導入時の根拠: [638fe30](https://github.com/kohei122/gemini-enter-key-control/commit/638fe30765662fd82f3bd096ce1773f85052e11e)。
+- **過去の Windows Chrome 実機。** button.click() でイベントは Flow 側へ届いたが非 trusted として拒否された。実 Shift+Enter のフォーカス移譲方式で生成を確認。現行サイトで button.click() が今も拒否されるとは断定しない。実サイトで合成 MouseEvent／PointerEvent の全方式を比較した証跡はない。
+- **今回の Windows 分離試験（Chrome／Edge 各85ケース、外部通信なし）。** フォーカス済みの form なしボタンや同期フォーカス移譲で、実 Shift+Enter は keyup 前に標準の trusted click を1回発生させた。Ctrl+Enter と Shift+Ctrl+Enter は0回。両対応モードは Shift 側しかクリックを生まないため不採用。button.click() と疑似 MouseEvent は非 trusted、疑似 KeyboardEvent からは標準クリックが発生しなかった。この検証は本番の生成受理判定を示さない。Windows の Meta キー実測を Mac の Command／Shift+Command の実機結果としない。
+- **フォーカス残留（分離環境のみ）。** ボタンが有効・フォーカス済みのまま残る合成条件では、Shift+Enterを離した後の普通の Enter で再クリックが起きた。keyup時に「対応する trusted click があり、同じボタンにまだフォーカスがある」ときだけ入力欄へ戻す試作で、次の普通の Enter は改行のみになった。サイト側が移したフォーカスは奪わないが、別々の Shift 操作の連打対策ではない。生成成功直後の本番残留や再生成は未確認なので、v1.7.0に試作を入れない。
+- **今回の本番観測を分ける。** AIによる1回目のキー操作では 0% 表示後に「通常とは異なるアクティビティ」で失敗し、請求なし。Windows直接操作の正規ボタンでは画像1枚が完成。別の直接 Shift+Enter 試行では新しい生成カードが確認できず、改行が見えた。AIの操作経路、拡張機能、サービス側のどれが原因かは未確定。2026-12-22、新垣本人の物理キーボードによる会社PCの Windows Chrome 確認は Enter 改行・Shift+Enter 生成とも PASS、異常検出なし。
+- **最終判断（GEKC-FLOW-01-04）。** v1.7.0はShift+Enter単独対応と従来の送信方式を維持。Ctrl系拡張・フォーカス復帰・診断版・追加生成は行わない。未確認は現行Flowでの button.click() の受理、生成成功直後の誤生成、MacのCommand系。実機で未確認の項目を分離環境の結果で合格扱いしない。
+
+### 再検証を始める条件
+
+入力欄または生成ボタンの構造、送信イベントの受理条件、ブラウザ標準キー動作が変わった場合、Flow公式ショートカットが追加された場合、ユーザー報告、新方式の発見、Mac実機の検証機会がある場合。まず対象領域の一意性と OS・ブラウザ別の標準キー動作を副作用のない分離環境で確認する。本番で必要な場合のみ、通常クリックを基準に キー受信 → フォーカス移動 → クリック → 生成受付 を別々に観測する。公式機能でない送信手段、不要な権限、内部 API、保護回避は採用しない。

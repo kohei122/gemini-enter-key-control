@@ -69,7 +69,7 @@
     "message": "Shift+Cmd+Enter"
   },
   "otherExtensions": {
-    "message": "Chrome拡張を見る"
+    "message": "他の拡張機能を見る"
   },
   "sendKey": {
     "message": "送信キー"
@@ -88,5 +88,83 @@
   },
   "languageAuto": {
     "message": "自動"
+  },
+  "serviceEnterprise": {
+    "message": "Gemini Enterprise"
+  },
+  "settingsGuide": {
+    "message": "設定と使い方"
+  },
+  "rateTitle": {
+    "message": "評価する"
+  },
+  "welcomeFeatureA": {
+    "message": "Enter で改行。"
+  },
+  "welcomeFeatureB": {
+    "message": "送信は、好きなキーで。"
+  },
+  "welcomeThanks": {
+    "message": "インストールありがとうございます。送信キーはいつでも変更できます。"
+  },
+  "welcomeReload": {
+    "message": "すでに開いているAIページは、再読み込みしてください。"
+  },
+  "welcomeNewLine": {
+    "message": "改行"
+  },
+  "welcomeSend": {
+    "message": "送信"
+  },
+  "welcomeTry": {
+    "message": "ここでキー操作をお試しください"
+  },
+  "welcomePlaceholder": {
+    "message": "ここに入力し、Enter で改行してみましょう。"
+  },
+  "welcomePractice": {
+    "message": "練習用です。入力内容は送信・保存されません。"
+  },
+  "welcomeNewLineOkay": {
+    "message": "改行しました。次に送信キーを試してみましょう。"
+  },
+  "welcomeMatched": {
+    "message": "送信キーを確認しました。実際には送信されていません。"
+  },
+  "welcomeWrongKey": {
+    "message": "上に表示された送信キーを試してください。"
+  },
+  "welcomeLater": {
+    "message": "あとから設定を変更するには"
+  },
+  "welcomePin": {
+    "message": "ブラウザの拡張機能メニューから Gemini Enter Key Control を開きます。ピン留めするとすぐに開けます。"
+  },
+  "welcomeSettings": {
+    "message": "設定"
+  },
+  "welcomeKeyboard": {
+    "message": "キーボード"
+  },
+  "welcomeServices": {
+    "message": "対応サービス"
+  },
+  "welcomePermissionNote": {
+    "message": "「要許可」のサービスは、オンにしたときだけサイトへのアクセス許可を求めます。"
+  },
+  "welcomeGlobalOff": {
+    "message": "拡張機能はオフです。ポップアップからオンに切り替えられます。"
+  },
+  "welcomeRateLead": {
+    "message": "気に入っていただけたら、ぜひご評価ください。"
+  },
+  "welcomeRateLink": {
+    "message": "ストアで評価する"
+  },
+  "welcomePermissionBadge": {
+    "message": "要許可"
+  },
+  "permissionDenied": {
+    "message": "サイトへのアクセスが許可されませんでした。"
   }
 }

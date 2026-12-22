@@ -69,7 +69,7 @@
     "message": "Shift+Cmd+Enter"
   },
   "otherExtensions": {
-    "message": "查看 Chrome 擴充功能"
+    "message": "查看其他擴充功能"
   },
   "sendKey": {
     "message": "送出鍵"
@@ -88,5 +88,83 @@
   },
   "languageAuto": {
     "message": "自動"
+  },
+  "serviceEnterprise": {
+    "message": "Gemini Enterprise"
+  },
+  "settingsGuide": {
+    "message": "設定與使用指南"
+  },
+  "rateTitle": {
+    "message": "為這個擴充功能評分"
+  },
+  "welcomeFeatureA": {
+    "message": "按 Enter 鍵換行。"
+  },
+  "welcomeFeatureB": {
+    "message": "用您選定的快速鍵傳送。"
+  },
+  "welcomeThanks": {
+    "message": "感謝安裝！您可以隨時變更傳送快速鍵。"
+  },
+  "welcomeReload": {
+    "message": "請重新載入已開啟的 AI 頁面。"
+  },
+  "welcomeNewLine": {
+    "message": "換行"
+  },
+  "welcomeSend": {
+    "message": "傳送"
+  },
+  "welcomeTry": {
+    "message": "在這裡試用按鍵"
+  },
+  "welcomePlaceholder": {
+    "message": "在這裡輸入文字，然後按 Enter 鍵換行。"
+  },
+  "welcomePractice": {
+    "message": "僅供練習。輸入內容不會傳送或儲存。"
+  },
+  "welcomeNewLineOkay": {
+    "message": "已換行。現在試試傳送快速鍵。"
+  },
+  "welcomeMatched": {
+    "message": "已辨識傳送快速鍵。未傳送任何內容。"
+  },
+  "welcomeWrongKey": {
+    "message": "試試上方顯示的傳送快速鍵。"
+  },
+  "welcomeLater": {
+    "message": "日後如何變更設定"
+  },
+  "welcomePin": {
+    "message": "從瀏覽器的擴充功能選單開啟 Gemini Enter Key Control。釘選後可更快開啟。"
+  },
+  "welcomeSettings": {
+    "message": "設定"
+  },
+  "welcomeKeyboard": {
+    "message": "鍵盤"
+  },
+  "welcomeServices": {
+    "message": "支援的服務"
+  },
+  "welcomePermissionNote": {
+    "message": "標示「需要權限」的服務只會在開啟時要求存取權限。"
+  },
+  "welcomeGlobalOff": {
+    "message": "擴充功能已關閉。您可以在擴充功能的彈出視窗重新開啟。"
+  },
+  "welcomeRateLead": {
+    "message": "如果您喜歡這個擴充功能，歡迎留下評價。"
+  },
+  "welcomeRateLink": {
+    "message": "在商店評分"
+  },
+  "welcomePermissionBadge": {
+    "message": "需要權限"
+  },
+  "permissionDenied": {
+    "message": "未授予網站存取權限。"
   }
 }

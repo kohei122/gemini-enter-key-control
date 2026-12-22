@@ -69,7 +69,7 @@
     "message": "Shift+Cmd+Enter"
   },
   "otherExtensions": {
-    "message": "عرض إضافات Chrome"
+    "message": "عرض إضافات أخرى"
   },
   "sendKey": {
     "message": "اختصار الإرسال"
@@ -88,5 +88,83 @@
   },
   "languageAuto": {
     "message": "تلقائي"
+  },
+  "serviceEnterprise": {
+    "message": "Gemini Enterprise"
+  },
+  "settingsGuide": {
+    "message": "الإعدادات والدليل"
+  },
+  "rateTitle": {
+    "message": "قيّم هذه الإضافة"
+  },
+  "welcomeFeatureA": {
+    "message": "اضغط Enter لبدء سطر جديد."
+  },
+  "welcomeFeatureB": {
+    "message": "أرسل باستخدام المفاتيح التي تختارها."
+  },
+  "welcomeThanks": {
+    "message": "شكرًا للتثبيت! يمكنك تغيير اختصار الإرسال في أي وقت."
+  },
+  "welcomeReload": {
+    "message": "أعد تحميل صفحات الذكاء الاصطناعي المفتوحة بالفعل."
+  },
+  "welcomeNewLine": {
+    "message": "سطر جديد"
+  },
+  "welcomeSend": {
+    "message": "إرسال"
+  },
+  "welcomeTry": {
+    "message": "جرّب المفاتيح هنا"
+  },
+  "welcomePlaceholder": {
+    "message": "اكتب هنا واضغط Enter لبدء سطر جديد."
+  },
+  "welcomePractice": {
+    "message": "للتمرين فقط. لا يُرسل أو يُحفظ ما تكتبه هنا."
+  },
+  "welcomeNewLineOkay": {
+    "message": "تمت إضافة سطر جديد. جرّب الآن اختصار الإرسال."
+  },
+  "welcomeMatched": {
+    "message": "تم التعرّف على اختصار الإرسال. لم يُرسل شيء."
+  },
+  "welcomeWrongKey": {
+    "message": "جرّب اختصار الإرسال الموضَّح أعلاه."
+  },
+  "welcomeLater": {
+    "message": "لتغيير الإعدادات لاحقًا"
+  },
+  "welcomePin": {
+    "message": "افتح Gemini Enter Key Control من قائمة الإضافات في المتصفح. ثبّتها للوصول إليها بشكل أسرع."
+  },
+  "welcomeSettings": {
+    "message": "الإعدادات"
+  },
+  "welcomeKeyboard": {
+    "message": "لوحة المفاتيح"
+  },
+  "welcomeServices": {
+    "message": "الخدمات المدعومة"
+  },
+  "welcomePermissionNote": {
+    "message": "لا تطلب الخدمات الموسومة «يلزم إذن» إمكانية الوصول إلا عند تفعيلها."
+  },
+  "welcomeGlobalOff": {
+    "message": "الإضافة متوقفة. يمكنك إعادة تفعيلها من نافذة الإضافة المنبثقة."
+  },
+  "welcomeRateLead": {
+    "message": "هل أعجبتك الإضافة؟ يسعدنا أن تترك تقييمًا."
+  },
+  "welcomeRateLink": {
+    "message": "قيّم في المتجر"
+  },
+  "welcomePermissionBadge": {
+    "message": "يلزم إذن"
+  },
+  "permissionDenied": {
+    "message": "لم يُمنح إذن الوصول إلى الموقع."
   }
 }

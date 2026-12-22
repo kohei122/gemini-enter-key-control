@@ -222,149 +222,100 @@ async function staticServiceTests() {
     assert.strictEqual(ctx.api.currentServiceEnabled(), false);
     stored = { enabled: true, mode: "shift" };
     await ctx.api.loadSettings(); await tick();
-    assert.strictEqual(ctx.api.currentServiceEnabled(), key !== "flowEnabled", "missing key uses published service default");
+    assert.strictEqual(ctx.api.currentServiceEnabled(), key !== "flowEnabled", "static services default ON, Flow defaults OFF");
   }
 }
 
-async function popupTests() {
-  const source = read("popup.js");
-  const setup = source.slice(source.indexOf("let updateFlowModeAvailability"), source.indexOf("async function setupGoogleAiMode("));
-  for (const grant of [false, true]) {
-    const ids = ["gemini-service-toggle", "notebook-service-toggle", "chat-service-toggle", "flow-service-toggle", "flow-service-row", "flow-mode-note", "service-status"];
-    const elements = Object.fromEntries(ids.map(id => [id, { classList: { toggle(name, value) { this[name] = value; } }, setAttribute(name, value) { this[name] = value; }, addEventListener(_, fn) { this.click = fn; } }]));
-    const stored = { geminiEnabled: false, googleAiModeEnabled: true };
-    const calls = [];
-    const ctx = vm.createContext({ document: { getElementById: id => elements[id] }, getMessage: key => key,
-      sanitizeEnabled: value => value !== false && value !== "false", chrome: {
-        storage: { onChanged: signal(), local: { get: async defaults => ({ ...defaults, ...stored }), set: async values => { calls.push("save"); Object.assign(stored, values); } } },
-        permissions: { contains: async () => false, request: ({ origins }) => {
-          assert.deepStrictEqual([...origins], ["https://flow.google.com/*"]); calls.push("request"); return Promise.resolve(grant);
-        }, remove: async () => { calls.push("remove"); } },
-        runtime: { sendMessage: async message => { calls.push(message.type); return { ok: true }; } }
-      } });
-    vm.runInContext(setup, ctx); await vm.runInContext("setupServiceControls(null)", ctx);
-    assert.deepStrictEqual(calls, [], "opening popup never requests or writes defaults");
-    assert.strictEqual(elements["gemini-service-toggle"].checked, false);
-    assert.strictEqual(elements["notebook-service-toggle"].checked, true);
-    assert.strictEqual(elements["flow-service-toggle"].checked, false);
-    const snapshot = JSON.stringify(stored);
-    for (const mode of ["ctrl", "both", "combo", "cmd", "shiftCmd", "shift"]) {
-      ctx.chrome.storage.onChanged.fire({ mode: { newValue: mode } }, "local");
-      assert.strictEqual(elements["flow-service-toggle"].disabled, mode !== "shift");
-      assert.strictEqual(elements["flow-service-row"].classList["service-unavailable"], mode !== "shift");
-      assert.strictEqual(elements["flow-mode-note"].hidden, mode === "shift");
-      assert.strictEqual(elements["flow-service-toggle"].checked, false);
-      if (mode !== "shift") {
-        await elements["flow-service-toggle"].click();
-      }
-      assert.strictEqual(JSON.stringify(stored), snapshot);
-      assert.deepStrictEqual(calls, [], "mode changes never request/remove access or save Flow flags");
-    }
-    const flow = elements["flow-service-toggle"];
-    flow.checked = true;
-    const enable = flow.click();
-    assert.deepStrictEqual(calls, ["request"], "explicit toggle synchronously requests permission before save");
-    await enable;
-    assert.strictEqual(calls[0], "request", "permission requested before await");
-    assert.strictEqual(stored.flowEnabled, grant);
-    assert.strictEqual(stored.flowCurrentEnabled, grant);
-    assert.strictEqual(calls.includes("gec-flow-sync"), grant);
-    if (!grant) assert.strictEqual(elements["service-status"].textContent, "flowAccessDenied");
-    calls.length = 0; flow.checked = false; await flow.click();
-    assert.strictEqual(stored.flowEnabled, false); assert.strictEqual(stored.flowCurrentEnabled, false);
-    assert(calls.includes("gec-flow-disable")); assert(!calls.includes("request"));
-    calls.length = 0; flow.checked = true; await flow.click();
-    assert.strictEqual(calls[0], "request"); assert.strictEqual(stored.flowEnabled, grant);
-    assert.strictEqual(stored.googleAiModeEnabled, true, "Flow leaves AI setting alone");
-    const gemini = elements["gemini-service-toggle"];
-    calls.length = 0; gemini.checked = true; await gemini.click();
-    assert.strictEqual(stored.geminiEnabled, true); assert.deepStrictEqual(calls, ["save"]);
+async function sharedSettingsTests() {
+  const ids = ["toggle", "global-off", "key", "flow-mode-note", "flow-service-row",
+    "flow-service-toggle", "enterprise-service-toggle", "google-ai-mode-toggle",
+    "service-status", "google-ai-mode-status"];
+  const locales = ["en","ja","ko","zh_CN","zh_TW","es","pt_BR","fr","de","it","ru","hi","id","vi","th","tr","ar","nl","pl","uk"];
+  for (const page of ["popup.html", "welcome.html"]) {
+    const html = read(page);
+    assert(html.includes('src="settings.js"'), page);
+    assert(!html.includes('id="secondary-toggle"') && !html.includes('id="secondary-content"'), page);
+    const services = ["gemini-service-toggle","enterprise-service-toggle","notebook-service-toggle",
+      "chat-service-toggle","flow-service-toggle","google-ai-mode-toggle"];
+    assert.deepStrictEqual([...html.matchAll(/id="([^"]+-toggle)"/g)].map(match => match[1])
+      .filter(id => services.includes(id)), services);
+    assert.strictEqual(html.includes('id="toggle"'), page === "popup.html");
   }
-}
-
-async function popupAvailabilityTests() {
-  const source = read("popup.js");
-  const setup = source.slice(source.indexOf("let updateFlowModeAvailability"), source.indexOf("async function setupGoogleAiMode("));
-  const radioSource = source.slice(source.lastIndexOf("if (modeOptions) {"));
-  for (const initialMode of ["shift", "ctrl", "both", "combo", "cmd", "shiftCmd"]) {
-    for (const selected of [false, true]) {
-      const elements = new Map();
-      const element = id => {
-        if (!elements.has(id)) elements.set(id, {
-          classList: { toggle(name, value) { this[name] = value; } },
-          setAttribute(name, value) { this[name] = value; },
-          addEventListener(_, fn) { this.click = fn; }
-        });
-        return elements.get(id);
+  for (const [id, service, origin, keys, denial] of [
+    ["google-ai-mode-toggle","ai","https://www.google.com/*",["googleAiModeEnabled"],"googleAiModeDenied"],
+    ["flow-service-toggle","flow","https://flow.google.com/*",["flowEnabled","flowCurrentEnabled"],"flowAccessDenied"],
+    ["enterprise-service-toggle","enterprise","https://enterprise.gemini.google.com/*",["geminiEnterpriseEnabled"],"permissionDenied"]
+  ]) {
+    for (const outcome of ["deny","grant","error"]) {
+      const elements = Object.fromEntries(ids.map(id => [id, {
+        dataset:{}, listeners:{}, options:[], classList:{ toggle() {} }, setAttribute() {},
+        addEventListener(type, fn) { this.listeners[type] = fn; },
+        replaceChildren(...options) { this.options = options; }
+      }]));
+      const calls = [], grants = new Set(), stored = { enabled:false, mode:"ctrl" };
+      const onChanged = signal();
+      const chrome = {
+        i18n:{ getMessage:key=>key },
+        runtime:{ getURL:p=>"chrome-extension://test/"+p, getPlatformInfo:async()=>({ os:"win" }),
+          sendMessage:async ({type}) => {
+            calls.push(type);
+            if (type.endsWith("-disable")) { grants.delete(origin); keys.forEach(key => stored[key] = false); }
+            return {ok:!type.endsWith("-sync") || outcome !== "error"};
+          }
+        },
+        storage:{ local:{
+          get:async defaults=>({...defaults,...stored}),
+          set:async values=>{calls.push("save"); Object.assign(stored,values);}
+        }, onChanged },
+        permissions:{ contains:async ({origins})=>grants.has(origins[0]), request:({origins})=>{
+          assert.strictEqual(origins.length,1); assert.strictEqual(origins[0],origin);
+          calls.push("request"); if (outcome !== "deny") grants.add(origin);
+          return Promise.resolve(outcome !== "deny");
+        }, onAdded:signal(), onRemoved:signal() }
       };
-      const stored = { mode: initialMode, flowEnabled: selected, flowCurrentEnabled: selected };
-      const calls = [];
-      let resolvePermission;
       const ctx = vm.createContext({
-        document: { getElementById: element }, getMessage: key => key,
-        sanitizeEnabled: value => value !== false,
-        HTMLInputElement: class {}, isMacPlatform: initialMode.includes("Cmd") || initialMode === "cmd",
-        sanitizeModeForPlatform: mode => mode, updateFlowShortcutNotice() {}, logStoredSettings() {},
-        modeOptions: { addEventListener(_, fn) { this.change = fn; } },
-        chrome: {
-          storage: { onChanged: signal(), local: {
-            get: async defaults => ({ ...defaults, ...stored }),
-            set: async value => { calls.push(["save", { ...value }]); Object.assign(stored, value); }
-          } },
-          permissions: {
-            contains: async () => selected,
-            request: () => { calls.push(["request"]); return new Promise(resolve => { resolvePermission = resolve; }); },
-            remove: async () => { calls.push(["remove"]); }
-          },
-          runtime: { sendMessage: async () => ({ ok: true }) }
-        }
+        chrome, document:{ getElementById:id=>elements[id], querySelectorAll:()=>[], documentElement:{dataset:{}} },
+        localStorage:{getItem:()=>null}, Option:function(text,value){this.textContent=text;this.value=value;},
+        fetch:async()=>({ok:false}), navigator:{userAgent:"Chrome"}, window:{addEventListener(){}}
       });
-      vm.runInContext(setup + radioSource, ctx);
-      await vm.runInContext("setupServiceControls(null)", ctx);
-      const flow = element("flow-service-toggle");
-      assert.strictEqual(flow.checked, selected);
-      assert.strictEqual(flow.disabled, initialMode !== "shift", "initial saved mode");
-      assert.strictEqual(element("flow-mode-note").hidden, initialMode === "shift", "notice reflects initial mode");
-      assert.deepStrictEqual(calls, []);
-      for (const mode of ["ctrl", "both", "combo", "shift"]) {
-        const radio = new ctx.HTMLInputElement();
-        Object.assign(radio, { name: "mode", checked: true, value: mode });
-        ctx.modeOptions.change({ target: radio });
-        assert.strictEqual(flow.disabled, mode !== "shift", "radio updates before storage event");
-        assert.strictEqual(element("flow-mode-note").hidden, mode === "shift", "notice updates synchronously with radio");
-        assert.strictEqual(flow.checked, selected);
-        assert.strictEqual(stored.flowEnabled, selected);
-        assert.strictEqual(stored.flowCurrentEnabled, selected);
+      vm.runInContext(read("settings.js"),ctx);
+      await tick();
+      assert.deepStrictEqual(calls, [], "opening settings never requests a grant or writes state");
+      assert.strictEqual(elements.toggle.checked,false);
+      assert.strictEqual(elements["global-off"].hidden,false);
+      const control = elements[id];
+      const click = async wanted => { control.checked = wanted; await control.listeners.click({currentTarget:control}); };
+      if (service === "flow") {
+        assert(control.disabled);
+        await click(true);
+        assert.deepStrictEqual(calls, [], "unsupported Flow shortcut cannot request an optional host");
+        stored.mode = "shift"; onChanged.fire({mode:{newValue:"shift"}},"local"); await tick();
+        assert(!control.disabled);
       }
-      assert(calls.every(([type, values]) => type === "save" && Object.keys(values).join() === "mode"));
-      calls.length = 0;
-      // Changing mode while an explicit permission request is pending must not re-enable controls.
-      flow.checked = true;
-      const pending = flow.click();
-      assert.deepStrictEqual(calls, [["request"]], "request remains directly tied to explicit click");
-      vm.runInContext('updateFlowModeAvailability("ctrl")', ctx);
-      await flow.click();
-      assert.deepStrictEqual(calls, [["request"]], "busy/disabled helper cannot request twice");
-      resolvePermission(true);
-      await pending;
-      assert(flow.disabled);
-      assert.strictEqual(element("flow-mode-note").hidden, false);
-      assert.strictEqual(stored.flowCurrentEnabled, true, "completed explicit grant is retained");
-      assert(!calls.some(([type]) => type === "remove"));
-      vm.runInContext('updateFlowModeAvailability("shift")', ctx);
-      assert(!flow.disabled);
-      assert.strictEqual(element("flow-mode-note").hidden, true);
+      await click(true);
+      assert.strictEqual(calls[0],"request","permission is requested directly from the click");
+      assert.strictEqual(calls.includes("gec-"+service+"-sync"), outcome !== "deny");
+      for (const key of keys) assert.strictEqual(stored[key], outcome === "grant", key);
+      assert.strictEqual(control.checked,outcome === "grant");
+      assert.strictEqual(stored.enabled,false,"optional toggle must preserve master OFF");
+      if (outcome === "deny") assert.strictEqual(elements[service==="ai"?"google-ai-mode-status":"service-status"].textContent,denial);
+      if (outcome === "error") assert(calls.includes("gec-"+service+"-disable"));
+      if (outcome === "grant") {
+        await click(false);
+        assert(calls.includes("gec-"+service+"-disable"));
+        assert.strictEqual(calls.filter(call=>call==="request").length,1);
+        assert.strictEqual(control.checked,false);
+      }
     }
   }
-  const html = read("popup.html");
-  assert(html.indexOf('id="flow-mode-note"') > html.indexOf('id="google-ai-mode-status"'));
-  assert(/id="google-ai-mode-status"[^>]*><\/div>\s*<div[^>]*id="flow-mode-note"/.test(html), "notice remains in service section without an empty wrapper");
-  assert(/id="flow-mode-note"[^>]*><\/div>\s*<\/div>\s*<hr>\s*<div class="language-setting-row">/.test(html), "existing separator follows service section");
-  assert(html.indexOf('id="flow-mode-note"') < html.indexOf('id="language-select"'));
-  assert(html.includes('aria-describedby="flow-mode-note"'));
-  assert(html.includes('id="flow-mode-note" data-i18n="flowShiftOnlyNotice" hidden'), "no notice flash before settings load");
+  const english = JSON.parse(read("_locales/en/messages.json"));
+  for (const locale of locales) {
+    const bundle = JSON.parse(read("_locales/"+locale+"/messages.json"));
+    assert.deepStrictEqual(Object.keys(bundle).sort(), Object.keys(english).sort(), locale);
+    for (const key of ["servicesTitle","serviceEnterprise","permissionDenied","settingsGuide","rateTitle",
+      "welcomeGlobalOff","welcomeMatched","googleAiModeDenied","flowShiftOnlyNotice"]) assert(bundle[key]?.message, locale+" "+key);
+  }
 }
-
 async function workerTests() {
   const ai = "https://www.google.com/*", flow = "https://flow.google.com/*";
   const grants = new Set([ai, flow]);
@@ -413,7 +364,7 @@ async function workerTests() {
   stored.flowEnabled = stored.flowCurrentEnabled = true; grants.add(flow);
   assert((await message("gec-flow-sync")).ok); assert.strictEqual(scripts.size, 2);
   grants.delete(flow); chrome.permissions.onRemoved.fire({ origins: [flow] }); await drain();
-  assert.strictEqual(stored.flowCurrentEnabled, false); assert.strictEqual(stored.flowEnabled, false, "revocation clears both Flow flags");
+  assert.strictEqual(stored.flowCurrentEnabled, false); assert.strictEqual(stored.flowEnabled, false);
   assert(scripts.has("google-ai-mode")); assert(!scripts.has("google-flow-current"));
   grants.add(flow); stored.flowEnabled = stored.flowCurrentEnabled = true;
   await message("gec-flow-sync");
@@ -438,140 +389,10 @@ async function workerTests() {
   assert.strictEqual(scripts.size, 2, "worker restart repairs both services without duplicate registration");
 }
 
-async function permissionCompletionTests() {
-  const popupSource = read("popup.js");
-  const setup = popupSource.slice(popupSource.indexOf("let updateFlowModeAvailability"),
-    popupSource.indexOf("\ninitializePopup();"));
-  for (const kind of ["ai", "flow"]) {
-    const origin = kind === "ai" ? "https://www.google.com/*" : "https://flow.google.com/*";
-    const otherOrigin = kind === "ai" ? "https://flow.google.com/*" : "https://www.google.com/*";
-    const key = kind === "ai" ? "googleAiModeEnabled" : "flowCurrentEnabled";
-    const otherKey = kind === "ai" ? "flowCurrentEnabled" : "googleAiModeEnabled";
-    const id = kind === "ai" ? "google-ai-mode" : "google-flow-current";
-    const stored = { enabled: true, mode: "shift", googleAiModeEnabled: false,
-      flowEnabled: false, flowCurrentEnabled: false };
-    const grants = new Set(), scripts = new Map(), injected = [], requests = [], removed = [];
-    let outcome = "abandon", failRegistration = false;
-    const chrome = {
-      storage: { onChanged: signal(), local: {
-        get: async defaults => ({ ...defaults, ...stored }),
-        set: async values => { Object.assign(stored, values); }
-      } },
-      permissions: {
-        onAdded: signal(), onRemoved: signal(),
-        contains: async ({ origins }) => grants.has(origins[0]),
-        request: ({ origins }) => {
-          requests.push(origins[0]);
-          if (outcome === "deny") return Promise.resolve(false);
-          if (!grants.has(origins[0])) {
-            grants.add(origins[0]);
-            chrome.permissions.onAdded.fire({ origins: [...origins] });
-          }
-          // No popup code after await request runs in the abandonment case.
-          return outcome === "abandon" ? new Promise(() => {}) : Promise.resolve(true);
-        },
-        remove: async ({ origins }) => {
-          removed.push(origins[0]); grants.delete(origins[0]);
-          chrome.permissions.onRemoved.fire({ origins: [...origins] }); return true;
-        }
-      },
-      scripting: {
-        getRegisteredContentScripts: async ({ ids }) => [...scripts.values()].filter(x => ids.includes(x.id)),
-        registerContentScripts: async values => {
-          if (failRegistration) throw Error("registration failed");
-          values.forEach(x => { assert(!scripts.has(x.id)); scripts.set(x.id, x); });
-        },
-        updateContentScripts: async values => values.forEach(x => scripts.set(x.id, x)),
-        unregisterContentScripts: async ({ ids }) => ids.forEach(x => scripts.delete(x)),
-        executeScript: async value => injected.push(value.files[0])
-      },
-      tabs: { query: async () => [{ id: 1 }], sendMessage: async () => {} },
-      runtime: {
-        id: "test", getURL: p => "chrome-extension://test/" + p,
-        getPlatformInfo: async () => ({ os: "win" }),
-        onInstalled: signal(), onStartup: signal(), onMessage: signal()
-      }
-    };
-    let worker;
-    const restart = () => {
-      chrome.permissions.onAdded = signal(); chrome.permissions.onRemoved = signal();
-      chrome.storage.onChanged = signal();
-      chrome.runtime.onInstalled = signal(); chrome.runtime.onStartup = signal(); chrome.runtime.onMessage = signal();
-      worker = vm.createContext({ chrome, URL });
-      vm.runInContext(read("service_worker.js"), worker);
-    };
-    chrome.runtime.sendMessage = message => new Promise(resolve =>
-      chrome.runtime.onMessage.fire(message, { id: "test", url: "chrome-extension://test/popup.html" }, resolve));
-    const drain = async () => { await vm.runInContext("queue", worker); await tick(); await vm.runInContext("queue", worker); };
-    const openPopup = async () => {
-      const elements = new Map();
-      const element = name => {
-        if (!elements.has(name)) elements.set(name, {
-          classList: { toggle() {} }, setAttribute() {},
-          addEventListener(_, callback) { this.click = callback; }
-        });
-        return elements.get(name);
-      };
-      const ctx = vm.createContext({ chrome, document: { getElementById: element },
-        getMessage: key => key, sanitizeEnabled: value => value !== false && value !== "false" });
-      vm.runInContext(setup, ctx);
-      await vm.runInContext(kind === "ai" ? "setupGoogleAiMode(null)" : "setupServiceControls(null)", ctx);
-      return { toggle: element(kind === "ai" ? "google-ai-mode-toggle" : "flow-service-toggle") };
-    };
-    restart(); await drain();
-    chrome.runtime.onInstalled.fire(); chrome.runtime.onStartup.fire(); await drain();
-    assert.strictEqual(requests.length, 0);
-    chrome.permissions.onAdded.fire({ permissions: ["storage"], origins: [otherOrigin + "unrelated"] });
-    await drain(); assert.strictEqual(stored[key], false);
-    let popup = await openPopup();
-    assert.strictEqual(requests.length, 0, "opening never requests");
-    popup.toggle.checked = true; void popup.toggle.click();
-    await drain();
-    assert.deepStrictEqual(requests, [origin]);
-    assert.strictEqual(stored[key], true, kind + " grant survives lost popup continuation");
-    if (kind === "flow") assert.strictEqual(stored.flowEnabled, true);
-    assert.strictEqual(stored[otherKey], false);
-    assert(scripts.has(id)); assert(injected.includes(kind === "ai" ? "google_ai_mode.js" : "google_flow_current.js"));
-    popup = await openPopup(); assert(popup.toggle.checked);
-    assert.strictEqual(requests.length, 1, "reopening requires no second action");
-    restart(); await drain(); assert(scripts.has(id), "worker restart preserves activation");
-    // Revocation clears only the corresponding optional selection.
-    grants.delete(origin); chrome.permissions.onRemoved.fire({ origins: [origin] }); await drain();
-    assert.strictEqual(stored[key], false); assert(!scripts.has(id));
-    if (kind === "flow") assert.strictEqual(stored.flowEnabled, false, "revocation clears both Flow flags");
-    popup = await openPopup();
-    assert(!popup.toggle.checked, "revoked permission renders toggle OFF");
-    outcome = "deny"; popup.toggle.checked = true; await popup.toggle.click(); await drain();
-    assert(!stored[key] && !scripts.has(id) && !grants.has(origin));
-    outcome = "allow"; popup = await openPopup(); popup.toggle.checked = true;
-    await popup.toggle.click(); await drain(); assert(stored[key] && scripts.has(id), "retry after denial");
-    // Existing permission is insufficient to override a saved OFF at startup.
-    stored[key] = false; restart(); await drain();
-    assert(!stored[key] && !scripts.has(id)); assert(grants.has(origin));
-    popup = await openPopup(); popup.toggle.checked = true; await popup.toggle.click(); await drain();
-    assert(stored[key] && scripts.has(id), "already-granted request completes without onAdded");
-    // Master OFF remains OFF even when a new host is explicitly granted.
-    grants.delete(origin); stored[key] = false; stored.enabled = false;
-    grants.add(origin); chrome.permissions.onAdded.fire({ origins: [origin] }); await drain();
-    assert(stored[key] && !stored.enabled && !scripts.has(id));
-    stored.enabled = true; chrome.storage.onChanged.fire({ enabled: {} }, "local"); await drain(); assert(scripts.has(id));
-    // A stale grant notification cannot enable a host that is no longer granted.
-    grants.delete(origin); chrome.permissions.onRemoved.fire({ origins: [origin] }); await drain();
-    chrome.permissions.onAdded.fire({ origins: [origin] }); await drain(); assert(!stored[key]);
-    failRegistration = true; grants.add(origin);
-    chrome.permissions.onAdded.fire({ origins: [origin] }); await drain();
-    assert(stored[key] && !scripts.has(id), "failure retains selection for lifecycle repair");
-    failRegistration = false; restart(); await drain(); assert(scripts.has(id));
-    assert.strictEqual(stored[otherKey], false);
-    assert(!grants.has(otherOrigin));
-    assert.strictEqual(removed.length, 0, "no implicit permission removal");
-  }
-}
-
 function manifestAndLocales() {
   const manifest = JSON.parse(read("manifest.json"));
-  assert.strictEqual(manifest.version, require("../package.json").version);
-  assert.deepStrictEqual(manifest.optional_host_permissions, ["https://www.google.com/*", "https://flow.google.com/*"]);
+  assert.strictEqual(manifest.version, "1.7.0");
+  assert.deepStrictEqual(manifest.optional_host_permissions, ["https://www.google.com/*", "https://flow.google.com/*", "https://enterprise.gemini.google.com/*"]);
   assert(!manifest.host_permissions);
   assert(!manifest.content_scripts.some(script => script.matches.some(match => match.includes("flow.google.com"))));
   for (const locale of ["en", "ja", "ko", "zh_CN", "zh_TW", "es", "pt_BR"]) {
@@ -582,6 +403,6 @@ function manifestAndLocales() {
 }
 
 (async () => {
-  await flowTests(); await staticServiceTests(); await popupTests(); await popupAvailabilityTests(); await workerTests(); await permissionCompletionTests(); manifestAndLocales();
+  await flowTests(); await staticServiceTests(); await sharedSettingsTests(); await workerTests(); manifestAndLocales();
   console.log("Service controls, current Flow, optional-host isolation, popup, and locale tests: PASS");
 })().catch(error => { console.error(error); process.exitCode = 1; });

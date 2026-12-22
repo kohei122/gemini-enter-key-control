@@ -69,7 +69,7 @@
     "message": "Shift+Cmd+Enter"
   },
   "otherExtensions": {
-    "message": "Voir les extensions Chrome"
+    "message": "Voir d’autres extensions"
   },
   "sendKey": {
     "message": "Raccourci d’envoi"
@@ -88,5 +88,83 @@
   },
   "languageAuto": {
     "message": "Automatique"
+  },
+  "serviceEnterprise": {
+    "message": "Gemini Enterprise"
+  },
+  "settingsGuide": {
+    "message": "Paramètres et guide"
+  },
+  "rateTitle": {
+    "message": "Évaluer cette extension"
+  },
+  "welcomeFeatureA": {
+    "message": "Appuyez sur Entrée pour aller à la ligne."
+  },
+  "welcomeFeatureB": {
+    "message": "Envoyez avec les touches de votre choix."
+  },
+  "welcomeThanks": {
+    "message": "Merci d’avoir installé l’extension ! Le raccourci d’envoi peut être modifié à tout moment."
+  },
+  "welcomeReload": {
+    "message": "Actualisez les pages d’IA déjà ouvertes."
+  },
+  "welcomeNewLine": {
+    "message": "Saut de ligne"
+  },
+  "welcomeSend": {
+    "message": "Envoyer"
+  },
+  "welcomeTry": {
+    "message": "Essayez les touches ici"
+  },
+  "welcomePlaceholder": {
+    "message": "Saisissez du texte ici, puis appuyez sur Entrée pour aller à la ligne."
+  },
+  "welcomePractice": {
+    "message": "Pour s’entraîner uniquement. Votre saisie n’est ni envoyée ni enregistrée."
+  },
+  "welcomeNewLineOkay": {
+    "message": "Saut de ligne ajouté. Essayez maintenant le raccourci d’envoi."
+  },
+  "welcomeMatched": {
+    "message": "Raccourci d’envoi reconnu. Rien n’a été envoyé."
+  },
+  "welcomeWrongKey": {
+    "message": "Essayez le raccourci d’envoi indiqué ci-dessus."
+  },
+  "welcomeLater": {
+    "message": "Pour modifier les paramètres plus tard"
+  },
+  "welcomePin": {
+    "message": "Ouvrez Gemini Enter Key Control depuis le menu des extensions du navigateur. Épinglez l’extension pour y accéder plus vite."
+  },
+  "welcomeSettings": {
+    "message": "Paramètres"
+  },
+  "welcomeKeyboard": {
+    "message": "Clavier"
+  },
+  "welcomeServices": {
+    "message": "Services compatibles"
+  },
+  "welcomePermissionNote": {
+    "message": "Les services marqués « Autorisation requise » ne demandent l’accès que lorsque vous les activez."
+  },
+  "welcomeGlobalOff": {
+    "message": "L’extension est désactivée. Réactivez-la depuis son panneau."
+  },
+  "welcomeRateLead": {
+    "message": "L’extension vous plaît ? N’hésitez pas à laisser un avis."
+  },
+  "welcomeRateLink": {
+    "message": "Évaluer dans la boutique"
+  },
+  "welcomePermissionBadge": {
+    "message": "Autorisation requise"
+  },
+  "permissionDenied": {
+    "message": "L’accès au site n’a pas été autorisé."
   }
 }

@@ -69,7 +69,7 @@
     "message": "Shift+Cmd+Enter"
   },
   "otherExtensions": {
-    "message": "Vedi le estensioni di Chrome"
+    "message": "Scopri altre estensioni"
   },
   "sendKey": {
     "message": "Scorciatoia per inviare"
@@ -88,5 +88,83 @@
   },
   "languageAuto": {
     "message": "Automatico"
+  },
+  "serviceEnterprise": {
+    "message": "Gemini Enterprise"
+  },
+  "settingsGuide": {
+    "message": "Impostazioni e guida"
+  },
+  "rateTitle": {
+    "message": "Valuta questa estensione"
+  },
+  "welcomeFeatureA": {
+    "message": "Premi Invio per andare a capo."
+  },
+  "welcomeFeatureB": {
+    "message": "Invia con la combinazione di tasti che preferisci."
+  },
+  "welcomeThanks": {
+    "message": "Grazie per l’installazione! Puoi cambiare la scorciatoia di invio quando vuoi."
+  },
+  "welcomeReload": {
+    "message": "Ricarica le pagine di IA già aperte."
+  },
+  "welcomeNewLine": {
+    "message": "A capo"
+  },
+  "welcomeSend": {
+    "message": "Invia"
+  },
+  "welcomeTry": {
+    "message": "Prova qui i tasti"
+  },
+  "welcomePlaceholder": {
+    "message": "Scrivi qui e premi Invio per andare a capo."
+  },
+  "welcomePractice": {
+    "message": "Solo per esercitarsi. Ciò che scrivi non viene inviato né salvato."
+  },
+  "welcomeNewLineOkay": {
+    "message": "A capo inserito. Ora prova la scorciatoia di invio."
+  },
+  "welcomeMatched": {
+    "message": "Scorciatoia di invio riconosciuta. Non è stato inviato nulla."
+  },
+  "welcomeWrongKey": {
+    "message": "Prova la scorciatoia di invio indicata sopra."
+  },
+  "welcomeLater": {
+    "message": "Per cambiare le impostazioni in seguito"
+  },
+  "welcomePin": {
+    "message": "Apri Gemini Enter Key Control dal menu delle estensioni del browser. Fissala per aprirla più velocemente."
+  },
+  "welcomeSettings": {
+    "message": "Impostazioni"
+  },
+  "welcomeKeyboard": {
+    "message": "Tastiera"
+  },
+  "welcomeServices": {
+    "message": "Servizi supportati"
+  },
+  "welcomePermissionNote": {
+    "message": "I servizi contrassegnati con «Autorizzazione richiesta» chiedono accesso solo quando li attivi."
+  },
+  "welcomeGlobalOff": {
+    "message": "L’estensione è disattivata. Riattivala dal suo pannello."
+  },
+  "welcomeRateLead": {
+    "message": "Ti piace? Se vuoi, lascia una recensione."
+  },
+  "welcomeRateLink": {
+    "message": "Valuta nello store"
+  },
+  "welcomePermissionBadge": {
+    "message": "Autorizzazione richiesta"
+  },
+  "permissionDenied": {
+    "message": "L’accesso al sito non è stato autorizzato."
   }
 }

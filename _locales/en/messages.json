@@ -69,7 +69,7 @@
     "message": "Shift+Cmd+Enter"
   },
   "otherExtensions": {
-    "message": "View Chrome extensions"
+    "message": "View other extensions"
   },
   "sendKey": {
     "message": "Send key"
@@ -88,5 +88,83 @@
   },
   "languageAuto": {
     "message": "Auto"
+  },
+  "serviceEnterprise": {
+    "message": "Gemini Enterprise"
+  },
+  "settingsGuide": {
+    "message": "Settings and guide"
+  },
+  "rateTitle": {
+    "message": "Rate this extension"
+  },
+  "welcomeFeatureA": {
+    "message": "Press Enter for a new line."
+  },
+  "welcomeFeatureB": {
+    "message": "Send with the keys you choose."
+  },
+  "welcomeThanks": {
+    "message": "Thanks for installing! You can change the send shortcut anytime."
+  },
+  "welcomeReload": {
+    "message": "Reload any AI pages that are already open."
+  },
+  "welcomeNewLine": {
+    "message": "New line"
+  },
+  "welcomeSend": {
+    "message": "Send"
+  },
+  "welcomeTry": {
+    "message": "Try the keys here"
+  },
+  "welcomePlaceholder": {
+    "message": "Type here and press Enter for a new line."
+  },
+  "welcomePractice": {
+    "message": "Practice only. Nothing you type here is sent or saved."
+  },
+  "welcomeNewLineOkay": {
+    "message": "New line added. Now try your send shortcut."
+  },
+  "welcomeMatched": {
+    "message": "Send shortcut recognized. Nothing was sent."
+  },
+  "welcomeWrongKey": {
+    "message": "Try the send shortcut shown above."
+  },
+  "welcomeLater": {
+    "message": "To change settings later"
+  },
+  "welcomePin": {
+    "message": "Open Gemini Enter Key Control from the browser’s Extensions menu. Pin it for faster access."
+  },
+  "welcomeSettings": {
+    "message": "Settings"
+  },
+  "welcomeKeyboard": {
+    "message": "Keyboard"
+  },
+  "welcomeServices": {
+    "message": "Supported services"
+  },
+  "welcomePermissionNote": {
+    "message": "Services marked “Permission required” ask for access only when enabled."
+  },
+  "welcomeGlobalOff": {
+    "message": "The extension is off. Turn it back on from the extension popup."
+  },
+  "welcomeRateLead": {
+    "message": "Enjoying it? Please consider leaving a review."
+  },
+  "welcomeRateLink": {
+    "message": "Rate in the store"
+  },
+  "welcomePermissionBadge": {
+    "message": "Permission required"
+  },
+  "permissionDenied": {
+    "message": "Site access was not granted."
   }
 }

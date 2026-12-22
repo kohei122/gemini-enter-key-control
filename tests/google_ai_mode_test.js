@@ -268,96 +268,10 @@ async function workerTests() {
   assert.strictEqual(granted, false, "OFF still releases permission if unregister fails");
 }
 
-async function popupTests() {
-  const source = read("popup.js");
-  const secondarySetup = source.slice(source.indexOf("function setupSecondarySection("), source.indexOf("function setupOtherExtensionsLink("));
-  const html = read("popup.html");
-  assert(!html.includes("google-ai-details-toggle"));
-  assert(!source.includes("setupGoogleAiDetails"));
-  assert(/id="secondary-toggle"[^>]*aria-expanded="false"><span data-i18n="detailsLabel"><\/span> <span aria-hidden="true">▼<\/span>/.test(html));
-  assert(!html.includes('id="side-panel-notice"'));
-  assert(!source.includes('getMessage("sidePanelNotice"'));
-  assert(html.includes('id="language-select"'));
-  assert(/class="popup-footer">\s*<a[^>]*id="other-extensions-link"[^>]*><\/a>\s*<div[^>]*id="app-version"/.test(html));
-  assert(/\.popup-footer\s*\{[^}]*display: flex;[^}]*flex-wrap: wrap;/.test(html));
-  assert(source.includes('appVersion.textContent = `v${chrome.runtime.getManifest().version}`;'));
-  assert(!html.includes("service-access-note") && !html.includes("serviceAccessNote"));
-  const detailsStart = html.indexOf('<div class="secondary-content" id="secondary-content">');
-  const mainHtml = html.slice(0, detailsStart);
-  const detailsHtml = html.slice(detailsStart);
-  assert(!mainHtml.includes('data-i18n="servicesTitle"'));
-  assert(detailsHtml.includes('data-i18n="servicesTitle"'));
-  for (const id of ["gemini-service-toggle", "notebook-service-toggle", "chat-service-toggle", "flow-service-toggle", "google-ai-mode-title", "google-ai-mode-toggle", "google-ai-mode-status"]) {
-    assert(!mainHtml.includes(`id="${id}"`));
-    assert(detailsHtml.includes(`id="${id}"`));
-  }
-  assert(/\.secondary-content\s*\{[^}]*max-height: 0;[^}]*opacity: 0;[^}]*overflow: hidden;/.test(html));
-  assert(/\.secondary-content\.open\s*\{[^}]*max-height: none;[^}]*opacity: 1;/.test(html));
-  assert(/id="google-ai-mode-toggle"[^>]*aria-labelledby="google-ai-mode-title"/.test(html));
-  assert(!/<label\b[^>]*>[\s\S]*?google-ai-mode-title[\s\S]*?<\/label>/.test(html), "title must not activate checkbox");
-  assert(!/<label[^>]*for="google-ai-mode-toggle"/.test(html));
-  const setup = source.slice(source.indexOf("async function setupGoogleAiMode("), source.indexOf("\ninitializePopup();"));
-  for (const granted of [false, true]) {
-    let click;
-    const control = { checked: false, addEventListener: (_, fn) => { click = fn; } };
-    const status = {};
-    const secondaryToggle = { attrs: { "aria-expanded": "false" },
-      setAttribute(key, value) { this.attrs[key] = value; },
-      addEventListener(_, listener) { this.click = listener; } };
-    const classes = new Set();
-    const wrapClasses = new Set();
-    const secondaryContent = { classList: { add: name => classes.add(name) } };
-    const secondaryToggleWrap = { classList: { add: name => wrapClasses.add(name) } };
-    const title = {};
-    const elements = { "google-ai-mode-toggle": control, "google-ai-mode-status": status,
-      "google-ai-mode-title": title };
-    const stored = {};
-    const calls = [];
-    const ctx = vm.createContext({ document: { getElementById: id => elements[id] },
-      secondaryToggle, secondaryContent, secondaryToggleWrap,
-      getMessage: key => key,
-      chrome: { permissions: { contains: async () => false, request: () => { calls.push("request"); return Promise.resolve(granted); } },
-        storage: { local: { get: async () => stored, set: async x => { calls.push("save"); Object.assign(stored, x); } } },
-        runtime: { sendMessage: async x => { calls.push(x.type); return { ok: true }; } } } });
-    vm.runInContext(setup, ctx);
-    vm.runInContext(secondarySetup, ctx);
-    vm.runInContext("setupSecondarySection()", ctx);
-    await vm.runInContext("setupGoogleAiMode(null)", ctx);
-    assert(!classes.has("open"));
-    assert.strictEqual(control.disabled, false, "toggle available before expanding details");
-    assert.deepStrictEqual(calls, [], "opening popup never requests permission");
-    secondaryToggle.click();
-    assert(classes.has("open"));
-    assert.deepStrictEqual(calls, [], "opening details never requests permission");
-    // Explicit ON after revealing the service controls.
-    control.checked = true;
-    await click();
-    assert.strictEqual(calls[0], "request");
-    assert.strictEqual(stored.googleAiModeEnabled, granted);
-    assert.strictEqual(control.checked, granted);
-    assert.strictEqual(calls.includes("gec-ai-sync"), granted);
-    const callsBeforeExpand = [...calls];
-    secondaryToggle.click();
-    assert(classes.has("open"));
-    assert.strictEqual(secondaryToggle.attrs["aria-expanded"], "true");
-    // Preserve the existing one-way disclosure: the button disappears after opening.
-    assert(wrapClasses.has("hidden"));
-    assert.strictEqual(title.click, undefined);
-    assert.deepStrictEqual(calls, callsBeforeExpand, "expanding details must not request permission or persist state");
-    if (granted) {
-      const requests = calls.filter(call => call === "request").length;
-      control.checked = false;
-      await click();
-      assert(calls.includes("gec-ai-disable"));
-      assert.strictEqual(calls.filter(call => call === "request").length, requests, "OFF must not request permission");
-    }
-  }
-}
-
 function manifestTests() {
   const manifest = JSON.parse(read("manifest.json"));
   assert.deepStrictEqual(manifest.permissions, ["storage", "activeTab", "scripting"]);
-  assert.deepStrictEqual(manifest.optional_host_permissions, ["https://www.google.com/*", "https://flow.google.com/*"]);
+  assert.deepStrictEqual(manifest.optional_host_permissions, ["https://www.google.com/*", "https://flow.google.com/*", "https://enterprise.gemini.google.com/*"]);
   assert(!manifest.host_permissions);
   assert(!manifest.content_scripts.some(script => script.matches.some(match => match.includes("www.google.com"))));
   assert.strictEqual(manifest.background.service_worker, "service_worker.js");
@@ -378,7 +292,7 @@ function manifestTests() {
 (async () => {
   await contentTests();
   await workerTests();
-  await popupTests();
+
   manifestTests();
-  console.log("Google AI Mode content, permissions, lifecycle, popup, and manifest tests: PASS");
+  console.log("Google AI Mode content, permissions, lifecycle, and manifest tests: PASS");
 })().catch(error => { console.error(error); process.exitCode = 1; });

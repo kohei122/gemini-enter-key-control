@@ -1,9 +1,12 @@
-// Only the two optional hosts are managed here. Existing static scripts stay static.
+// Manage optional hosts here. Existing static scripts stay static.
 const OPTIONAL_SERVICES = {
   ai: { key: "googleAiModeEnabled", origin: "https://www.google.com/*", host: "www.google.com",
     id: "google-ai-mode", file: "google_ai_mode.js", refresh: "gec-ai-refresh" },
   flow: { key: "flowCurrentEnabled", parent: "flowEnabled", origin: "https://flow.google.com/*", host: "flow.google.com",
-    id: "google-flow-current", file: "google_flow_current.js", refresh: "gec-flow-refresh" }
+    id: "google-flow-current", file: "google_flow_current.js", refresh: "gec-flow-refresh" },
+  enterprise: { key: "geminiEnterpriseEnabled", origin: "https://enterprise.gemini.google.com/*",
+    host: "enterprise.gemini.google.com", id: "gemini-enterprise", file: "content_script.js",
+    refresh: "gec-enterprise-refresh" }
 };
 let queue = Promise.resolve();
 const enabledValue = value => value !== false && value !== "false";
@@ -66,7 +69,18 @@ function wake(services = Object.values(OPTIONAL_SERVICES), inject = true) {
     }
   });
 }
-chrome.runtime.onInstalled.addListener(() => wake());
+chrome.runtime.onInstalled.addListener(details => {
+  wake();
+  if (details?.reason !== "install") return;
+  void schedule(async () => {
+    const key = "welcomeOpenedV170";
+    const stored = await chrome.storage.local.get({ [key]: false });
+    if (stored[key] === true) return;
+    // Reserve the one allowed automatic welcome before opening a tab.
+    await chrome.storage.local.set({ [key]: true });
+    await chrome.tabs.create({ url: chrome.runtime.getURL("welcome.html") });
+  }).catch(() => {});
+});
 chrome.runtime.onStartup.addListener(() => wake());
 chrome.permissions.onAdded.addListener(permissions => {
   // Each optional host is requested only by its service's explicit enable action.
@@ -97,11 +111,12 @@ chrome.storage.onChanged.addListener((changes, area) => {
 });
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (sender.id !== chrome.runtime.id) return;
-  const match = /^gec-(ai|flow)-(state|sync|disable)$/.exec(message?.type || "");
+  const match = /^gec-(ai|flow|enterprise)-(state|sync|disable)$/.exec(message?.type || "");
   if (!match) return;
   const service = OPTIONAL_SERVICES[match[1]];
   const action = match[2];
-  const extensionPage = !sender.tab && sender.url?.startsWith(chrome.runtime.getURL(""));
+  const extensionPage = (!sender.tab && sender.url === chrome.runtime.getURL("popup.html")) ||
+    (Boolean(sender.tab) && sender.frameId === 0 && sender.url === chrome.runtime.getURL("welcome.html"));
   if (action === "state") {
     if (!extensionPage) {
       try { if (sender.frameId !== 0 || new URL(sender.url).origin !== `https://${service.host}`) return; }

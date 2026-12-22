@@ -4,6 +4,7 @@ const DEBUG_LOG_FLOW_ACTIONS = false;
 const INIT_KEY = "__geminiEnterKeyControlInitialized";
 const INIT_VERSION_KEY = "__geminiEnterKeyControlInitVersion";
 const INIT_VERSION = "1.6.1-gmail-chat-1";
+const ENTERPRISE_REFRESH_KEY = "__gecEnterpriseRefresh";
 const INIT_MARKER_ATTRIBUTE = "data-gemini-enter-key-control-initialized";
 if (window[INIT_KEY] || document.documentElement?.hasAttribute(INIT_MARKER_ATTRIBUTE)) {
   if (DEBUG_LOG_FLOW_ACTIONS &&
@@ -16,6 +17,7 @@ if (window[INIT_KEY] || document.documentElement?.hasAttribute(INIT_MARKER_ATTRI
       attemptedVersion: INIT_VERSION
     });
   }
+  if (location.hostname === "enterprise.gemini.google.com") window[ENTERPRISE_REFRESH_KEY]?.();
   return;
 }
 window[INIT_KEY] = true;
@@ -56,6 +58,13 @@ const DEFAULT_SETTINGS = {
 };
 const DEV_FORCE_MAC_PLATFORM_KEY = "devForceMacPlatform";
 
+const ENTERPRISE_HOST = "enterprise.gemini.google.com";
+const ENTERPRISE_KEY = "geminiEnterpriseEnabled";
+const ENTERPRISE_EDITOR = 'div.composer-ce-input[contenteditable="true"][role="textbox"]';
+const ENTERPRISE_COMPOSER = 'div.input-box.composer-input-box';
+const ENTERPRISE_SEND = 'button.composer-send-btn';
+const ENTERPRISE_STOP = 'button.composer-stop-btn, button.ai-element-send--stop';
+const ENTERPRISE_SEND_COOLDOWN_MS = 750;
 const TEXTBOX_SELECTOR = 'div[contenteditable="true"][role="textbox"]';
 const FLOW_TEXTBOX_SELECTOR =
   '[data-slate-editor="true"][role="textbox"][contenteditable="true"]';
@@ -302,18 +311,40 @@ const FLOW_EXCLUDED_BUTTON_TEXT_PATTERNS = [
 ];
 
 let settings = { ...DEFAULT_SETTINGS };
-const SERVICE_DEFAULTS = { geminiEnabled: true, notebookEnabled: true, googleChatEnabled: true, flowEnabled: false };
+const SERVICE_DEFAULTS = { geminiEnabled: true, notebookEnabled: true, googleChatEnabled: true, flowEnabled: false, [ENTERPRISE_KEY]: false };
 let serviceSettings = { ...SERVICE_DEFAULTS };
 let serviceEpoch = 0;
+let enterpriseGranted = false;
+let enterpriseStateRevision = 0;
+let enterpriseLastSendAt = -Infinity;
+function isEnterprisePage() {
+  return location.protocol === "https:" && location.hostname === ENTERPRISE_HOST && window === window.top;
+}
+async function refreshEnterprisePermission() {
+  const revision = ++enterpriseStateRevision;
+  enterpriseGranted = false;
+  try {
+    const state = await chrome.runtime.sendMessage({ type: "gec-enterprise-state" });
+    if (revision !== enterpriseStateRevision) return;
+    enterpriseGranted = !!chrome.runtime?.id && state?.enabled === true && state.selected === true &&
+      state.granted === true && state.registered === true;
+  } catch { /* Missing, revoked or invalidated extension context is inactive. */ }
+}
+function serviceValue(key, value) {
+  if (key === ENTERPRISE_KEY) return value === true;
+  return value === undefined ? SERVICE_DEFAULTS[key] : sanitizeEnabled(value);
+}
 function currentServiceKey() {
-  return location.hostname === "gemini.google.com" ? "geminiEnabled" :
+  return isEnterprisePage() ? ENTERPRISE_KEY :
+    location.hostname === "gemini.google.com" ? "geminiEnabled" :
     isNotebookHost(location.hostname) ? "notebookEnabled" :
     isGoogleChatHost(location.hostname) ? "googleChatEnabled" :
     isGoogleFlowPage() ? "flowEnabled" : null;
 }
 function currentServiceEnabled() {
   const key = currentServiceKey();
-  return settings.enabled && key !== null && serviceSettings[key];
+  return settings.enabled && key !== null && serviceSettings[key] &&
+    (key !== ENTERPRISE_KEY || (enterpriseGranted && !!chrome.runtime?.id));
 }
 function scheduleControlled(callback, delay) {
   const epoch = serviceEpoch;
@@ -394,7 +425,7 @@ async function loadSettings() {
       mode: sanitizeModeForPlatform(stored.mode, isMacPlatform)
     };
     for (const key of Object.keys(SERVICE_DEFAULTS)) {
-      serviceSettings[key] = Object.hasOwn(stored, key) ? sanitizeEnabled(stored[key]) : SERVICE_DEFAULTS[key];
+      serviceSettings[key] = serviceValue(key, stored[key]);
     }
     settings = next;
     settingsLoaded = true;
@@ -418,8 +449,9 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
     isFlowSendLocked = false;
   }
   for (const key of Object.keys(SERVICE_DEFAULTS)) {
-    if (key in changes) serviceSettings[key] = changes[key].newValue === undefined ? SERVICE_DEFAULTS[key] : sanitizeEnabled(changes[key].newValue);
+    if (key in changes) serviceSettings[key] = serviceValue(key, changes[key].newValue);
   }
+  if (isEnterprisePage() && (changes.enabled || changes[ENTERPRISE_KEY])) void refreshEnterprisePermission();
   rawStoredSettings ??= {};
 
   if (changes.enabled) {
@@ -448,6 +480,46 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
     });
   }
 });
+
+function enterpriseVisible(element) {
+  if (!isGeminiElementVisible(element) || element.closest('[inert],[aria-hidden="true"]')) return false;
+  return !element.checkVisibility ||
+    element.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true });
+}
+
+function getEnterpriseComposer(target) {
+  if (!isEnterprisePage() || !target) return null;
+  const element = target instanceof Element ? target : target.parentElement;
+  const editor = element?.closest(ENTERPRISE_EDITOR);
+  const root = editor?.closest(ENTERPRISE_COMPOSER);
+  if (!root || !enterpriseVisible(editor) || isElementDisabled(editor) ||
+      !editor.contains(document.activeElement)) return null;
+  const editors = [...root.querySelectorAll(ENTERPRISE_EDITOR)].filter(candidate =>
+    candidate.closest(ENTERPRISE_COMPOSER) === root && enterpriseVisible(candidate));
+  return editors.length === 1 && editors[0] === editor ? { editor, root } : null;
+}
+
+function sendEnterpriseMessage(textbox) {
+  if (!currentServiceEnabled()) return false;
+  const composer = getEnterpriseComposer(textbox);
+  if (!composer || !(textbox.textContent || "").replace(/[\u200B-\u200D\uFEFF]/g, "").trim()) return false;
+  const { root } = composer;
+  const sameRootAndVisible = button => button.closest(ENTERPRISE_COMPOSER) === root && enterpriseVisible(button);
+  const sends = [...root.querySelectorAll(ENTERPRISE_SEND)].filter(sameRootAndVisible);
+  const [button] = sends;
+  if (sends.length !== 1 || button.getAttribute("type") !== "button" ||
+      !button.classList.contains("ai-element-send--ready") ||
+      isElementDisabled(button) || getComputedStyle(button).pointerEvents === "none" ||
+      button.getAttribute("aria-busy") === "true" ||
+      [...button.classList].some(name => /(?:^|[-_])(?:stop|cancel|busy|generating)(?:$|[-_])/i.test(name)) ||
+      [...root.querySelectorAll(ENTERPRISE_STOP)].some(sameRootAndVisible)) return false;
+
+  const now = performance.now();
+  if (now - enterpriseLastSendAt < ENTERPRISE_SEND_COOLDOWN_MS) return false;
+  enterpriseLastSendAt = now;
+  button.click();
+  return true;
+}
 
 function getTargetTextbox(target) {
   if (location.hostname !== "gemini.google.com") return null;
@@ -2079,7 +2151,7 @@ function getControlledInput(target) {
     };
   }
 
-  const textbox = getTargetTextbox(target);
+  const textbox = isEnterprisePage() ? getEnterpriseComposer(target)?.editor : getTargetTextbox(target);
   if (textbox) {
     return {
       notebookLmTextarea: null,
@@ -2209,7 +2281,15 @@ function handleKey(event) {
   const inCompositionGraceWindow =
     lastCompositionEndAt > 0 &&
     performance.now() - lastCompositionEndAt < COMPOSITION_END_GRACE_MS;
-  if (isComposingActive || event.isComposing || event.keyCode === 229 || inCompositionGraceWindow) return;
+  if (isComposingActive || event.isComposing || event.keyCode === 229) return;
+  if (inCompositionGraceWindow) {
+    // IME owns active composition. For a just-ended Enterprise composition,
+    // do not hand the final Enter back to an application that can send on it.
+    if (isEnterprisePage() && event.key === "Enter" && getEnterpriseComposer(event.target)) {
+      stopHandledEnterEvent(event);
+    }
+    return;
+  }
 
   const isEnter = event.code === "Enter" || event.code === "NumpadEnter";
   if (!isEnter) return;
@@ -2248,6 +2328,14 @@ function handleKey(event) {
   const mode = sanitizeModeForPlatform(settings.mode, isMacPlatform);
   // Exclusive modifier logic avoids accidental cross-mode sends.
   const isSend = shouldSendByMode(mode, isShift, isCtrl, isAlt, isMeta);
+
+  if (isEnterprisePage()) {
+    stopHandledEnterEvent(event);
+    if (event.repeat) return;
+    if (isSend) sendEnterpriseMessage(textbox);
+    else if (!isShift && !isCtrl && !isAlt && !isMeta) insertNewlineByExecCommand(textbox);
+    return;
+  }
 
   if (notebookLmTextarea) {
     if (event.repeat) {
@@ -2469,6 +2557,17 @@ function handleKey(event) {
 
   // Convert plain Enter into synthetic Shift+Enter to use Gemini's native newline path.
   dispatchSyntheticShiftEnter(textbox);
+}
+
+if (isEnterprisePage()) {
+  window[ENTERPRISE_REFRESH_KEY] = refreshEnterprisePermission;
+  chrome.runtime.onMessage.addListener((message, sender) => {
+    if (sender.id === chrome.runtime.id && message?.type === "gec-enterprise-refresh") {
+      void refreshEnterprisePermission();
+    }
+  });
+  window.addEventListener("focus", refreshEnterprisePermission);
+  void refreshEnterprisePermission();
 }
 
 initializeFlowReactBridge();

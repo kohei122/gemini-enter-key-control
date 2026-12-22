@@ -69,7 +69,7 @@
     "message": "Shift+Cmd+Enter"
   },
   "otherExtensions": {
-    "message": "Посмотреть расширения Chrome"
+    "message": "Посмотреть другие расширения"
   },
   "sendKey": {
     "message": "Сочетание для отправки"
@@ -88,5 +88,83 @@
   },
   "languageAuto": {
     "message": "Автоматически"
+  },
+  "serviceEnterprise": {
+    "message": "Gemini Enterprise"
+  },
+  "settingsGuide": {
+    "message": "Настройки и справка"
+  },
+  "rateTitle": {
+    "message": "Оценить расширение"
+  },
+  "welcomeFeatureA": {
+    "message": "Нажмите Enter для новой строки."
+  },
+  "welcomeFeatureB": {
+    "message": "Отправляйте выбранным сочетанием клавиш."
+  },
+  "welcomeThanks": {
+    "message": "Спасибо за установку! Сочетание для отправки можно изменить в любое время."
+  },
+  "welcomeReload": {
+    "message": "Обновите уже открытые страницы ИИ."
+  },
+  "welcomeNewLine": {
+    "message": "Новая строка"
+  },
+  "welcomeSend": {
+    "message": "Отправить"
+  },
+  "welcomeTry": {
+    "message": "Попробуйте клавиши здесь"
+  },
+  "welcomePlaceholder": {
+    "message": "Введите текст и нажмите Enter для новой строки."
+  },
+  "welcomePractice": {
+    "message": "Только для тренировки. Введённый текст не отправляется и не сохраняется."
+  },
+  "welcomeNewLineOkay": {
+    "message": "Новая строка добавлена. Теперь попробуйте сочетание для отправки."
+  },
+  "welcomeMatched": {
+    "message": "Сочетание для отправки распознано. Ничего не отправлено."
+  },
+  "welcomeWrongKey": {
+    "message": "Попробуйте указанное выше сочетание для отправки."
+  },
+  "welcomeLater": {
+    "message": "Как изменить настройки позже"
+  },
+  "welcomePin": {
+    "message": "Откройте Gemini Enter Key Control через меню расширений браузера. Закрепите расширение для быстрого доступа."
+  },
+  "welcomeSettings": {
+    "message": "Настройки"
+  },
+  "welcomeKeyboard": {
+    "message": "Клавиатура"
+  },
+  "welcomeServices": {
+    "message": "Поддерживаемые сервисы"
+  },
+  "welcomePermissionNote": {
+    "message": "Сервисы с пометкой «Требуется разрешение» запрашивают доступ только при включении."
+  },
+  "welcomeGlobalOff": {
+    "message": "Расширение выключено. Его можно включить в панели расширения."
+  },
+  "welcomeRateLead": {
+    "message": "Нравится расширение? Будем рады вашему отзыву."
+  },
+  "welcomeRateLink": {
+    "message": "Оценить в магазине"
+  },
+  "welcomePermissionBadge": {
+    "message": "Требуется разрешение"
+  },
+  "permissionDenied": {
+    "message": "Доступ к сайту не разрешён."
   }
 }

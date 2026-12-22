@@ -32,6 +32,22 @@ for (const [mode, shortcut] of [['shift', 'Shift+Enter'], ['ctrl', 'Control+Ente
   });
 }
 
+for (const service of ['gemini', 'chat']) {
+  test(service + ': two rapid plain Enters insert newlines without sending', async ({ harness }) => {
+    const { page, open } = harness;
+    await open(service, service);
+    const editor = page.getByTestId('editor');
+    await editor.fill('draft');
+    await editor.press('End');
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Enter');
+    await expect.poll(async () => (await state(page)).newlines).toBe(2);
+    expect(await state(page)).toMatchObject({ nativeEnters: 0, submits: 0 });
+    await page.keyboard.press('Shift+Enter');
+    expect((await state(page)).clicks).toEqual(['send']);
+  });
+}
+
 for (const name of ['gemini-no-send', 'gemini-two-send', 'gemini-unknown-root']) {
   test(name + ': keep newline and fail closed on send', async ({ harness }) => {
     const { page, open } = harness;

@@ -69,7 +69,7 @@
     "message": "Shift+Cmd+Enter"
   },
   "otherExtensions": {
-    "message": "Chrome uzantılarını görüntüle"
+    "message": "Diğer uzantıları gör"
   },
   "sendKey": {
     "message": "Gönderme kısayolu"
@@ -88,5 +88,83 @@
   },
   "languageAuto": {
     "message": "Otomatik"
+  },
+  "serviceEnterprise": {
+    "message": "Gemini Enterprise"
+  },
+  "settingsGuide": {
+    "message": "Ayarlar ve kılavuz"
+  },
+  "rateTitle": {
+    "message": "Bu uzantıyı değerlendir"
+  },
+  "welcomeFeatureA": {
+    "message": "Yeni satır için Enter’a basın."
+  },
+  "welcomeFeatureB": {
+    "message": "Seçtiğiniz tuşlarla gönderin."
+  },
+  "welcomeThanks": {
+    "message": "Yüklediğiniz için teşekkürler! Gönderme kısayolunu istediğiniz zaman değiştirebilirsiniz."
+  },
+  "welcomeReload": {
+    "message": "Açık olan yapay zekâ sayfalarını yenileyin."
+  },
+  "welcomeNewLine": {
+    "message": "Yeni satır"
+  },
+  "welcomeSend": {
+    "message": "Gönder"
+  },
+  "welcomeTry": {
+    "message": "Tuşları burada deneyin"
+  },
+  "welcomePlaceholder": {
+    "message": "Buraya yazın ve yeni satır için Enter’a basın."
+  },
+  "welcomePractice": {
+    "message": "Yalnızca alıştırma içindir. Buraya yazdıklarınız gönderilmez veya kaydedilmez."
+  },
+  "welcomeNewLineOkay": {
+    "message": "Yeni satır eklendi. Şimdi gönderme kısayolunuzu deneyin."
+  },
+  "welcomeMatched": {
+    "message": "Gönderme kısayolu algılandı. Hiçbir şey gönderilmedi."
+  },
+  "welcomeWrongKey": {
+    "message": "Yukarıda gösterilen gönderme kısayolunu deneyin."
+  },
+  "welcomeLater": {
+    "message": "Ayarları daha sonra değiştirmek için"
+  },
+  "welcomePin": {
+    "message": "Tarayıcının uzantılar menüsünden Gemini Enter Key Control’ü açın. Daha hızlı erişim için sabitleyin."
+  },
+  "welcomeSettings": {
+    "message": "Ayarlar"
+  },
+  "welcomeKeyboard": {
+    "message": "Klavye"
+  },
+  "welcomeServices": {
+    "message": "Desteklenen hizmetler"
+  },
+  "welcomePermissionNote": {
+    "message": "“İzin gerekli” işaretli hizmetler yalnızca etkinleştirildiğinde erişim ister."
+  },
+  "welcomeGlobalOff": {
+    "message": "Uzantı kapalı. Uzantının açılır panelinden yeniden açabilirsiniz."
+  },
+  "welcomeRateLead": {
+    "message": "Beğendiniz mi? Bir değerlendirme bırakabilirsiniz."
+  },
+  "welcomeRateLink": {
+    "message": "Mağazada değerlendir"
+  },
+  "welcomePermissionBadge": {
+    "message": "İzin gerekli"
+  },
+  "permissionDenied": {
+    "message": "Siteye erişim izni verilmedi."
   }
 }

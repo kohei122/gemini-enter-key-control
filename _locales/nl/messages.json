@@ -69,7 +69,7 @@
     "message": "Shift+Cmd+Enter"
   },
   "otherExtensions": {
-    "message": "Chrome-extensies bekijken"
+    "message": "Andere extensies bekijken"
   },
   "sendKey": {
     "message": "Sneltoets voor verzenden"
@@ -88,5 +88,83 @@
   },
   "languageAuto": {
     "message": "Automatisch"
+  },
+  "serviceEnterprise": {
+    "message": "Gemini Enterprise"
+  },
+  "settingsGuide": {
+    "message": "Instellingen en handleiding"
+  },
+  "rateTitle": {
+    "message": "Deze extensie beoordelen"
+  },
+  "welcomeFeatureA": {
+    "message": "Druk op Enter voor een nieuwe regel."
+  },
+  "welcomeFeatureB": {
+    "message": "Verstuur met de toetsen die je kiest."
+  },
+  "welcomeThanks": {
+    "message": "Bedankt voor het installeren! Je kunt de sneltoets voor versturen altijd wijzigen."
+  },
+  "welcomeReload": {
+    "message": "Laad geopende AI-pagina’s opnieuw."
+  },
+  "welcomeNewLine": {
+    "message": "Nieuwe regel"
+  },
+  "welcomeSend": {
+    "message": "Versturen"
+  },
+  "welcomeTry": {
+    "message": "Probeer de toetsen hier"
+  },
+  "welcomePlaceholder": {
+    "message": "Typ hier en druk op Enter voor een nieuwe regel."
+  },
+  "welcomePractice": {
+    "message": "Alleen om te oefenen. Wat je typt wordt niet verstuurd of opgeslagen."
+  },
+  "welcomeNewLineOkay": {
+    "message": "Nieuwe regel toegevoegd. Probeer nu de sneltoets voor versturen."
+  },
+  "welcomeMatched": {
+    "message": "Sneltoets voor versturen herkend. Er is niets verstuurd."
+  },
+  "welcomeWrongKey": {
+    "message": "Probeer de hierboven getoonde sneltoets voor versturen."
+  },
+  "welcomeLater": {
+    "message": "Instellingen later wijzigen"
+  },
+  "welcomePin": {
+    "message": "Open Gemini Enter Key Control via het extensiemenu van je browser. Zet de extensie vast voor snellere toegang."
+  },
+  "welcomeSettings": {
+    "message": "Instellingen"
+  },
+  "welcomeKeyboard": {
+    "message": "Toetsenbord"
+  },
+  "welcomeServices": {
+    "message": "Ondersteunde diensten"
+  },
+  "welcomePermissionNote": {
+    "message": "Diensten met ‘Toestemming vereist’ vragen pas om toegang als je ze inschakelt."
+  },
+  "welcomeGlobalOff": {
+    "message": "De extensie is uitgeschakeld. Schakel deze weer in via het extensievenster."
+  },
+  "welcomeRateLead": {
+    "message": "Vind je de extensie handig? Laat gerust een beoordeling achter."
+  },
+  "welcomeRateLink": {
+    "message": "Beoordelen in de store"
+  },
+  "welcomePermissionBadge": {
+    "message": "Toestemming vereist"
+  },
+  "permissionDenied": {
+    "message": "Er is geen toegang tot de site verleend."
   }
 }

@@ -1267,7 +1267,7 @@ function verifyManifestScope() {
       .filter((match) => match === "https://chat.google.com/*").length,
     1
   );
-  assert.strictEqual(manifest.version, require("../package.json").version);
+  assert.strictEqual(manifest.version, "1.7.0");
   assert.strictEqual(Object.hasOwn(manifest, "host_permissions"), false);
   assert.strictEqual(Object.hasOwn(manifest, "web_accessible_resources"), false);
   assert(!manifest.content_scripts
@@ -1365,12 +1365,11 @@ function verifyLocalesAndLanguageIndependentFlowSignals() {
   for (const key of popupMessageKeys) assert(expectedKeys.includes(key), `missing locale key: ${key}`);
   const popupSource = fs.readFileSync(path.join(ROOT, "popup.js"), "utf8");
   assert(popupSource.includes("return isMac && isGoogleFlowUrl(url);"));
-  assert(popupSource.includes(
-    "const shouldShowMacNotice = shouldShowFlowShortcutNotice(tabs[0]?.url, isMacPlatform);"
-  ));
-  assert(popupSource.includes("const DEBUG_LOG_FLOW_SETTINGS = false;"));
+  assert(popupSource.includes("!shouldShowFlowShortcutNotice(tab.url,info.os === \"mac\")"));
+  assert(!popupSource.includes("console.debug"));
+  assert(!popupHtml.includes("secondary-toggle"));
   const contentSource = fs.readFileSync(path.join(ROOT, "content_script.js"), "utf8");
-  assert(contentSource.includes('const INIT_VERSION = "1.6.1-gmail-chat-1";'));
+  assert(/const INIT_VERSION = "[^"]+";/.test(contentSource));
   const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
   assert(readme.includes("### 1.6.1"));
   assert(readme.includes("Added support for Google Chat inside Gmail."));

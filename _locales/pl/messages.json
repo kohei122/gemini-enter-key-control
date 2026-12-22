@@ -69,7 +69,7 @@
     "message": "Shift+Cmd+Enter"
   },
   "otherExtensions": {
-    "message": "Zobacz rozszerzenia Chrome"
+    "message": "Zobacz inne rozszerzenia"
   },
   "sendKey": {
     "message": "Skrót do wysyłania"
@@ -88,5 +88,83 @@
   },
   "languageAuto": {
     "message": "Automatycznie"
+  },
+  "serviceEnterprise": {
+    "message": "Gemini Enterprise"
+  },
+  "settingsGuide": {
+    "message": "Ustawienia i poradnik"
+  },
+  "rateTitle": {
+    "message": "Oceń to rozszerzenie"
+  },
+  "welcomeFeatureA": {
+    "message": "Naciśnij Enter, aby przejść do nowego wiersza."
+  },
+  "welcomeFeatureB": {
+    "message": "Wysyłaj wybranym skrótem."
+  },
+  "welcomeThanks": {
+    "message": "Dziękujemy za instalację! Skrót wysyłania możesz w każdej chwili zmienić."
+  },
+  "welcomeReload": {
+    "message": "Odśwież otwarte wcześniej strony z AI."
+  },
+  "welcomeNewLine": {
+    "message": "Nowy wiersz"
+  },
+  "welcomeSend": {
+    "message": "Wyślij"
+  },
+  "welcomeTry": {
+    "message": "Wypróbuj klawisze tutaj"
+  },
+  "welcomePlaceholder": {
+    "message": "Wpisz tekst i naciśnij Enter, aby przejść do nowego wiersza."
+  },
+  "welcomePractice": {
+    "message": "Tylko do ćwiczeń. Twoje wpisy nie są wysyłane ani zapisywane."
+  },
+  "welcomeNewLineOkay": {
+    "message": "Dodano nowy wiersz. Teraz wypróbuj skrót wysyłania."
+  },
+  "welcomeMatched": {
+    "message": "Rozpoznano skrót wysyłania. Niczego nie wysłano."
+  },
+  "welcomeWrongKey": {
+    "message": "Wypróbuj pokazany wyżej skrót wysyłania."
+  },
+  "welcomeLater": {
+    "message": "Aby później zmienić ustawienia"
+  },
+  "welcomePin": {
+    "message": "Otwórz Gemini Enter Key Control z menu rozszerzeń przeglądarki. Przypnij rozszerzenie, by mieć do niego szybszy dostęp."
+  },
+  "welcomeSettings": {
+    "message": "Ustawienia"
+  },
+  "welcomeKeyboard": {
+    "message": "Klawiatura"
+  },
+  "welcomeServices": {
+    "message": "Obsługiwane usługi"
+  },
+  "welcomePermissionNote": {
+    "message": "Usługi z oznaczeniem „Wymagana zgoda” proszą o dostęp dopiero po włączeniu."
+  },
+  "welcomeGlobalOff": {
+    "message": "Rozszerzenie jest wyłączone. Włącz je ponownie w panelu rozszerzenia."
+  },
+  "welcomeRateLead": {
+    "message": "Podoba Ci się rozszerzenie? Zachęcamy do wystawienia opinii."
+  },
+  "welcomeRateLink": {
+    "message": "Oceń w sklepie"
+  },
+  "welcomePermissionBadge": {
+    "message": "Wymagana zgoda"
+  },
+  "permissionDenied": {
+    "message": "Nie przyznano dostępu do witryny."
   }
 }

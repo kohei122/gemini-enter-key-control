@@ -69,7 +69,7 @@
     "message": "Shift+Cmd+Enter"
   },
   "otherExtensions": {
-    "message": "Ver extensiones de Chrome"
+    "message": "Ver otras extensiones"
   },
   "sendKey": {
     "message": "Tecla de envío"
@@ -88,5 +88,83 @@
   },
   "languageAuto": {
     "message": "Automático"
+  },
+  "serviceEnterprise": {
+    "message": "Gemini Enterprise"
+  },
+  "settingsGuide": {
+    "message": "Configuración y guía"
+  },
+  "rateTitle": {
+    "message": "Valorar esta extensión"
+  },
+  "welcomeFeatureA": {
+    "message": "Pulsa Enter para insertar un salto de línea."
+  },
+  "welcomeFeatureB": {
+    "message": "Envía con las teclas que prefieras."
+  },
+  "welcomeThanks": {
+    "message": "¡Gracias por instalarla! Puedes cambiar el atajo de envío en cualquier momento."
+  },
+  "welcomeReload": {
+    "message": "Recarga las páginas de IA que ya estén abiertas."
+  },
+  "welcomeNewLine": {
+    "message": "Salto de línea"
+  },
+  "welcomeSend": {
+    "message": "Enviar"
+  },
+  "welcomeTry": {
+    "message": "Prueba las teclas aquí"
+  },
+  "welcomePlaceholder": {
+    "message": "Escribe aquí y pulsa Enter para insertar un salto de línea."
+  },
+  "welcomePractice": {
+    "message": "Solo para practicar. Lo que escribas no se envía ni se guarda."
+  },
+  "welcomeNewLineOkay": {
+    "message": "Salto de línea añadido. Ahora prueba el atajo de envío."
+  },
+  "welcomeMatched": {
+    "message": "Se detectó el atajo de envío. No se envió nada."
+  },
+  "welcomeWrongKey": {
+    "message": "Prueba el atajo de envío que aparece arriba."
+  },
+  "welcomeLater": {
+    "message": "Para cambiar la configuración más tarde"
+  },
+  "welcomePin": {
+    "message": "Abre Gemini Enter Key Control desde el menú de extensiones del navegador. Fíjala para acceder más rápido."
+  },
+  "welcomeSettings": {
+    "message": "Configuración"
+  },
+  "welcomeKeyboard": {
+    "message": "Teclado"
+  },
+  "welcomeServices": {
+    "message": "Servicios compatibles"
+  },
+  "welcomePermissionNote": {
+    "message": "Los servicios marcados como «Requiere permiso» solo solicitan acceso al activarlos."
+  },
+  "welcomeGlobalOff": {
+    "message": "La extensión está desactivada. Vuelve a activarla desde su panel."
+  },
+  "welcomeRateLead": {
+    "message": "¿Te gusta? Anímate a dejar una reseña."
+  },
+  "welcomeRateLink": {
+    "message": "Valorar en la tienda"
+  },
+  "welcomePermissionBadge": {
+    "message": "Requiere permiso"
+  },
+  "permissionDenied": {
+    "message": "No se concedió acceso al sitio."
   }
 }

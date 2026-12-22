@@ -1,6 +1,6 @@
 # Gemini Enter Key Control (by marusin)
 
-A Chrome extension that controls Enter key behavior in Gemini, Gemini Notebook, formerly NotebookLM, Google Flow, Google Chat on the web, and Google Chat inside Gmail.
+A Chrome and Edge extension that controls Enter key behavior in Gemini, Gemini Enterprise, Gemini Notebook (formerly NotebookLM), Google Chat, Google Flow, and Google Search AI Mode. Google Chat inside Gmail is also supported.
 
 ## Features
 
@@ -12,14 +12,14 @@ A Chrome extension that controls Enter key behavior in Gemini, Gemini Notebook, 
 
 ## Service controls
 
-- The popup has separate switches for Gemini, Gemini Notebook, Google Chat, Google Flow, and Google AI Search. Existing services default to on only when their setting is missing; saved off settings are preserved.
+- The popup and the in-extension welcome page show separate switches for all six services. The popup also has the master switch. Existing service choices are retained on update.
 - The master switch temporarily stops all handling while retaining service selections and optional site permissions.
 - A service switched off leaves the site's native keyboard behavior intact. Static scripts remain installed on existing supported hosts, but skip handling and cancel their pending input/focus actions.
 
 ## Current Google Flow (optional)
 
 - Existing `labs.google/fx` Flow support remains enabled by default. Current Flow at `https://flow.google.com/project/<project-id>` requires separate optional site access.
-- Use **Enable current Flow** beside the Flow switch to grant access. Opening the popup does not request permission. Turning Flow back on also asks for current Flow access; declining keeps legacy Flow enabled and current Flow inactive.
+- Use the **Google Flow** switch in Shift+Enter mode to grant current Flow access. Opening settings never requests a permission. The optional permission is prompted only when enabling the service; declining does not grant access.
 - Turning Flow off stops both hosts, unregisters the current Flow script, and releases only the Flow site permission. Revoking access externally disables current Flow without changing the legacy selection.
 - The dedicated isolated script handles only a focused, unique ProseMirror editor inside `flow-rich-text-editor` and `flow-base-prompt-box`, with one submit button in that same box. Other or ambiguous editors are ignored.
 - Plain Enter dispatches synthetic Shift+Enter so Flow creates its own line break. In Shift+Enter mode, a real Shift+Enter synchronously focuses the same box's submit button without cancelling the key's native default action; no synthetic send click is used. There are no DOM-editing or alternative-send fallbacks. IME, repeat-key, and synthetic-event guards prevent duplicate handling.
@@ -57,7 +57,7 @@ A Chrome extension that controls Enter key behavior in Gemini, Gemini Notebook, 
 
 - No data collection  
 - No external communication  
-- Works only on supported Gemini, Gemini Notebook, Google Flow, and Google Chat pages and frames
+- Runs on supported pages and frames; optional access for Google Flow, Google Search AI Mode, and Gemini Enterprise is managed separately. Store rating and marusin tools links open only when clicked.
 
 ## Installation
 
@@ -66,6 +66,14 @@ A Chrome extension that controls Enter key behavior in Gemini, Gemini Notebook, 
 3. Start using Gemini with improved input behavior  
 
 ## Changelog
+
+### 1.7.0
+
+- Add Gemini Enterprise at enterprise.gemini.google.com as the sixth supported service. It is off by default; host access is requested only when you enable it.
+- Keep service settings visible in the popup and add an in-extension welcome page with shared settings and keyboard practice. The welcome page opens automatically only for a new install, not on update.
+- Localize the extension UI in 20 languages and provide browser-specific store rating links and a link to marusin tools.
+- Current Google Flow keeps its existing Shift+Enter-only behavior.
+
 
 ### GEKC-AIM-01 (1.6.13 candidate, not released)
 

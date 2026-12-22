@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gemini Enter Key Control</title><link rel="stylesheet" href="welcome.css"></head>
+<body>
+<header><div class="bar"><a class="brand-link" data-link="landing" target="_blank" rel="noopener noreferrer"><img src="welcome-logo-horizontal.webp" alt="marusin tools"></a><span id="app-version" dir="ltr"></span></div></header>
+<main><section><div class="product"><img src="welcome-app-icon.png" alt="">Gemini Enter Key Control</div>
+<h1><span id="welcome-feature-prefix"></span><em id="welcome-feature-a" data-i18n="welcomeFeatureA"></em><br><span data-i18n="welcomeFeatureB"></span></h1>
+<p id="welcome-thanks" data-i18n="welcomeThanks"></p>
+<p class="first-step"><span aria-hidden="true">⚠️</span> <strong data-i18n="welcomeReload"></strong></p>
+<div class="line"><span data-i18n="welcomeNewLine"></span><kbd dir="ltr">Enter ↵</kbd></div>
+<div class="line"><span data-i18n="welcomeSend"></span><strong id="keys"></strong></div>
+<div class="trial"><b data-i18n="welcomeTry"></b>
+<textarea id="demo" data-i18n-label="welcomeTry" data-i18n-placeholder="welcomePlaceholder" rows="2" autocomplete="off"></textarea>
+<small id="feedback" role="status" data-message="welcomePractice"></small></div>
+<p class="help"><b data-i18n="welcomeLater"></b><br><span data-i18n="welcomePin"></span></p></section>
+<section class="card"><div class="row"><h2 data-i18n="welcomeSettings"></h2></div><small class="global-off" id="global-off" data-i18n="welcomeGlobalOff" hidden></small>
+<hr><div class="row"><b data-i18n="welcomeKeyboard"></b><span id="os" dir="ltr"></span></div>
+<h3 class="key-label"><label for="key" data-i18n="sendKey"></label></h3><select id="key" disabled></select>
+<hr><h3 data-i18n="welcomeServices"></h3><div id="services"><label class="row" id="gemini-service-row"><span><span id="gemini-service-title">Gemini</span></span><input class="service-toggle" type="checkbox" id="gemini-service-toggle" aria-labelledby="gemini-service-title" disabled></label>
+<label class="row" id="enterprise-service-row"><span><span id="enterprise-service-title" data-i18n="serviceEnterprise">Gemini Enterprise</span><span class="tag" data-i18n="welcomePermissionBadge"></span></span><input class="service-toggle" type="checkbox" id="enterprise-service-toggle" aria-labelledby="enterprise-service-title" disabled></label>
+<label class="row" id="notebook-service-row"><span><span id="notebook-service-title">Gemini Notebook</span></span><input class="service-toggle" type="checkbox" id="notebook-service-toggle" aria-labelledby="notebook-service-title" disabled></label>
+<label class="row" id="chat-service-row"><span><span id="chat-service-title">Google Chat</span></span><input class="service-toggle" type="checkbox" id="chat-service-toggle" aria-labelledby="chat-service-title" disabled></label>
+<label class="row" id="flow-service-row"><span><span id="flow-service-title">Google Flow</span><span class="tag" data-i18n="welcomePermissionBadge"></span></span><input class="service-toggle" type="checkbox" id="flow-service-toggle" aria-labelledby="flow-service-title" aria-describedby="flow-mode-note" disabled></label>
+<label class="row" id="google-ai-mode-row"><span><span id="google-ai-mode-title" data-i18n="googleAiServiceName">Google AI Search</span><span class="tag" data-i18n="welcomePermissionBadge"></span></span><input class="service-toggle" type="checkbox" id="google-ai-mode-toggle" aria-labelledby="google-ai-mode-title" disabled></label></div>
+<small id="flow-mode-note" data-i18n="flowShiftOnlyNotice" hidden></small><small id="service-status" role="status"></small><p data-i18n="welcomePermissionNote"></p>
+<hr><div class="row"><label id="language-setting-label" for="language-select" data-i18n="languageSetting"></label><select id="language-select" class="language-select" aria-labelledby="language-setting-label">
+        <option value="auto">Auto</option>
+        <option value="en">EN</option>
+        <option value="ja">JA</option>
+        <option value="ko">KO</option>
+        <option value="zh_CN">ZH-CN</option>
+        <option value="zh_TW">ZH-TW</option>
+        <option value="es">ES</option>
+        <option value="pt_BR">PT-BR</option>
+        <option value="fr">FR</option>
+        <option value="de">DE</option>
+        <option value="it">IT</option>
+        <option value="ru">RU</option>
+        <option value="hi">HI</option>
+        <option value="id">ID</option>
+        <option value="vi">VI</option>
+        <option value="th">TH</option>
+        <option value="tr">TR</option>
+        <option value="ar">AR</option>
+        <option value="nl">NL</option>
+        <option value="pl">PL</option>
+        <option value="uk">UK</option>
+      </select></div>
+</section></main>
+<footer><div class="review"><span data-i18n="welcomeRateLead"></span><a id="rate" data-link="rating" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.6 15 9l7 .9-5.1 4.9 1.3 7-6.2-3.4-6.2 3.4 1.3-7L2 9.9 9 9Z"/></svg><span data-i18n="welcomeRateLink"></span><span aria-hidden="true">↗</span></a></div>
+<a class="brand-link" data-link="landing" target="_blank" rel="noopener noreferrer"><img width="1920" height="800" src="welcome-logo-footer.webp" alt="marusin tools"></a>
+<a data-link="landing" target="_blank" rel="noopener noreferrer"><span data-i18n="otherExtensions"></span> <span aria-hidden="true">↗</span></a></footer>
+<script src="settings.js"></script></body></html>

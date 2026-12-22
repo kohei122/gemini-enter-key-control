@@ -1,9 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title id="app-title">Gemini Enter Key Control</title>
-  <style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gemini Enter Key Control</title><style>
     body {
       font-family: Arial, sans-serif;
       width: 220px;
@@ -45,7 +40,8 @@
 
     .service-toggle { margin: 0; justify-self: center; }
 
-    #google-ai-mode-toggle { margin: 0; justify-self: center; }
+    .google-ai-row > span { min-width: 0; overflow-wrap: anywhere; }
+    #service-status:empty { display: none; }
     #google-ai-mode-status:empty { display: none; }
 
     .flow-shortcut-notice {
@@ -75,40 +71,15 @@
       margin: 12px 0;
     }
 
-    .secondary-toggle-wrap {
-      text-align: center;
-      margin-top: -3px;
-      margin-bottom: 0;
-      line-height: 1;
-    }
 
-    .secondary-toggle-wrap.hidden {
-      display: none;
-    }
 
-    .secondary-toggle {
-      border: none;
-      background: none;
-      color: #666;
-      cursor: pointer;
-      font-size: 11px;
-      padding: 1px 6px;
-      line-height: 1;
-    }
 
-    .secondary-content {
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-      transition: max-height 0.18s ease, opacity 0.18s ease, margin-top 0.18s ease;
-      margin-top: 0;
-    }
 
-    .secondary-content.open {
-      max-height: none;
-      opacity: 1;
-      margin-top: 8px;
-    }
+
+
+
+
+
 
     .language-setting-row {
       display: flex;
@@ -164,56 +135,27 @@
       flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
-      gap: 6px 12px;
+      gap: 5px 10px;
       margin-top: 10px;
     }
-  </style>
-</head>
+
+    .popup-footer a{min-width:0;overflow-wrap:anywhere;color:#1a73e8;text-decoration:none;font-size:12px}.popup-footer a:hover{text-decoration:underline}.popup-footer a:focus-visible{outline:2px solid #1a73e8;outline-offset:2px}
+</style></head>
 <body>
-  <div class="section title" id="app-header">Gemini Enter Key Control</div>
-
-  <div class="section">
-    <label>
-      <input type="checkbox" id="toggle">
-      <span id="label-enable-enter-control"></span>
-    </label>
-  </div>
-
-  <hr>
-
-  <div class="section">
-    <div class="title" id="title-send-key"></div>
-    <div id="mode-options"></div>
-    <div class="flow-shortcut-notice" id="flow-shortcut-notice" data-i18n="flowShortcutNotice" hidden></div>
-  </div>
-
-  <hr>
-
-  <div class="secondary-toggle-wrap" id="secondary-toggle-wrap">
-    <button id="secondary-toggle" class="secondary-toggle" type="button" aria-expanded="false"><span data-i18n="detailsLabel"></span> <span aria-hidden="true">▼</span></button>
-  </div>
-
-  <div class="secondary-content" id="secondary-content">
-    <div class="section">
-      <div class="title" data-i18n="servicesTitle"></div>
-      <div class="google-ai-row"><span id="gemini-service-title">Gemini</span><input class="service-toggle" type="checkbox" id="gemini-service-toggle" aria-labelledby="gemini-service-title" disabled></div>
-      <div class="google-ai-row"><span id="notebook-service-title">Gemini Notebook</span><input class="service-toggle" type="checkbox" id="notebook-service-toggle" aria-labelledby="notebook-service-title" disabled></div>
-      <div class="google-ai-row"><span id="chat-service-title">Google Chat</span><input class="service-toggle" type="checkbox" id="chat-service-toggle" aria-labelledby="chat-service-title" disabled></div>
-      <div class="google-ai-row" id="flow-service-row"><span id="flow-service-title">Google Flow</span><input class="service-toggle" type="checkbox" id="flow-service-toggle" aria-labelledby="flow-service-title" aria-describedby="flow-mode-note" disabled></div>
-      <div id="service-status" class="support-note" role="status" aria-live="polite"></div>
-      <div class="google-ai-row">
-        <span id="google-ai-mode-title" data-i18n="googleAiServiceName"></span>
-        <input type="checkbox" id="google-ai-mode-toggle" disabled aria-labelledby="google-ai-mode-title">
-      </div>
-      <div class="support-note" id="google-ai-mode-status" role="status" aria-live="polite"></div>
-      <div class="support-note flow-mode-note" id="flow-mode-note" data-i18n="flowShiftOnlyNotice" hidden></div>
-    </div>
-
-    <hr>
-
-    <div class="language-setting-row">
-      <span class="language-setting-label" id="language-setting-label"></span>
-      <select id="language-select" class="language-select" aria-labelledby="language-setting-label">
+<div class="section title" id="app-header" data-i18n="appNameShort">Gemini Enter Key Control</div>
+<div class="section"><label><input type="checkbox" id="toggle" disabled><span data-i18n="enableEnterControl"></span></label></div>
+<hr><div class="section"><div class="title" data-i18n="sendKey"></div><div id="mode-options"></div>
+<div class="flow-shortcut-notice" id="flow-shortcut-notice" data-i18n="flowShortcutNotice" hidden></div></div>
+<hr><div class="section"><div class="title" data-i18n="servicesTitle"></div>
+<label class="google-ai-row" id="gemini-service-row"><span><span id="gemini-service-title">Gemini</span></span><input class="service-toggle" type="checkbox" id="gemini-service-toggle" aria-labelledby="gemini-service-title" disabled></label>
+<label class="google-ai-row" id="enterprise-service-row"><span><span id="enterprise-service-title" data-i18n="serviceEnterprise">Gemini Enterprise</span></span><input class="service-toggle" type="checkbox" id="enterprise-service-toggle" aria-labelledby="enterprise-service-title" disabled></label>
+<label class="google-ai-row" id="notebook-service-row"><span><span id="notebook-service-title">Gemini Notebook</span></span><input class="service-toggle" type="checkbox" id="notebook-service-toggle" aria-labelledby="notebook-service-title" disabled></label>
+<label class="google-ai-row" id="chat-service-row"><span><span id="chat-service-title">Google Chat</span></span><input class="service-toggle" type="checkbox" id="chat-service-toggle" aria-labelledby="chat-service-title" disabled></label>
+<label class="google-ai-row" id="flow-service-row"><span><span id="flow-service-title">Google Flow</span></span><input class="service-toggle" type="checkbox" id="flow-service-toggle" aria-labelledby="flow-service-title" aria-describedby="flow-mode-note" disabled></label>
+<label class="google-ai-row" id="google-ai-mode-row"><span><span id="google-ai-mode-title" data-i18n="googleAiServiceName">Google AI Search</span></span><input class="service-toggle" type="checkbox" id="google-ai-mode-toggle" aria-labelledby="google-ai-mode-title" disabled></label>
+<div id="service-status" class="support-note" role="status"></div><div class="support-note" id="google-ai-mode-status" role="status"></div>
+<div class="support-note flow-mode-note" id="flow-mode-note" data-i18n="flowShiftOnlyNotice" hidden></div></div>
+<hr><div class="language-setting-row"><label class="language-setting-label" id="language-setting-label" for="language-select" data-i18n="languageSetting"></label><select id="language-select" class="language-select" aria-labelledby="language-setting-label">
         <option value="auto">Auto</option>
         <option value="en">EN</option>
         <option value="ja">JA</option>
@@ -235,16 +177,10 @@
         <option value="nl">NL</option>
         <option value="pl">PL</option>
         <option value="uk">UK</option>
-      </select>
-    </div>
-
-    <div class="popup-footer">
-      <a class="other-extensions" id="other-extensions-link" href="#"></a>
-      <div class="version-row" id="app-version" dir="ltr">v</div>
-    </div>
-  </div>
-
-  <script src="popup.js"></script>
-</body>
-</html>
-
+      </select></div>
+<div class="popup-footer">
+<a data-link="guide" target="_blank" rel="noopener noreferrer" data-i18n="settingsGuide"></a>
+<a data-link="rating" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☆ </span><span data-i18n="rateTitle"></span></a>
+<a data-link="landing" target="_blank" rel="noopener noreferrer" data-i18n="otherExtensions"></a>
+<div class="version-row" id="app-version" dir="ltr"></div></div>
+<script src="settings.js"></script><script src="popup.js"></script></body></html>

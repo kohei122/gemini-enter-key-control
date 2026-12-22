@@ -69,7 +69,7 @@
     "message": "Shift+Cmd+Enter"
   },
   "otherExtensions": {
-    "message": "Chrome-Erweiterungen ansehen"
+    "message": "Weitere Erweiterungen ansehen"
   },
   "sendKey": {
     "message": "Tastenkürzel zum Senden"
@@ -88,5 +88,83 @@
   },
   "languageAuto": {
     "message": "Automatisch"
+  },
+  "serviceEnterprise": {
+    "message": "Gemini Enterprise"
+  },
+  "settingsGuide": {
+    "message": "Einstellungen und Anleitung"
+  },
+  "rateTitle": {
+    "message": "Diese Erweiterung bewerten"
+  },
+  "welcomeFeatureA": {
+    "message": "Drücken Sie die Eingabetaste für eine neue Zeile."
+  },
+  "welcomeFeatureB": {
+    "message": "Senden Sie mit Ihrer gewählten Tastenkombination."
+  },
+  "welcomeThanks": {
+    "message": "Danke für die Installation! Sie können das Tastenkürzel zum Senden jederzeit ändern."
+  },
+  "welcomeReload": {
+    "message": "Laden Sie bereits geöffnete KI-Seiten neu."
+  },
+  "welcomeNewLine": {
+    "message": "Neue Zeile"
+  },
+  "welcomeSend": {
+    "message": "Senden"
+  },
+  "welcomeTry": {
+    "message": "Tasten hier ausprobieren"
+  },
+  "welcomePlaceholder": {
+    "message": "Geben Sie hier Text ein und drücken Sie für eine neue Zeile die Eingabetaste."
+  },
+  "welcomePractice": {
+    "message": "Nur zum Üben. Ihre Eingaben werden nicht gesendet oder gespeichert."
+  },
+  "welcomeNewLineOkay": {
+    "message": "Zeilenumbruch eingefügt. Probieren Sie jetzt das Tastenkürzel zum Senden."
+  },
+  "welcomeMatched": {
+    "message": "Tastenkürzel zum Senden erkannt. Es wurde nichts gesendet."
+  },
+  "welcomeWrongKey": {
+    "message": "Probieren Sie das oben angezeigte Tastenkürzel zum Senden."
+  },
+  "welcomeLater": {
+    "message": "So ändern Sie die Einstellungen später"
+  },
+  "welcomePin": {
+    "message": "Öffnen Sie Gemini Enter Key Control im Erweiterungsmenü des Browsers. Heften Sie die Erweiterung für einen schnelleren Zugriff an."
+  },
+  "welcomeSettings": {
+    "message": "Einstellungen"
+  },
+  "welcomeKeyboard": {
+    "message": "Tastatur"
+  },
+  "welcomeServices": {
+    "message": "Unterstützte Dienste"
+  },
+  "welcomePermissionNote": {
+    "message": "Dienste mit dem Hinweis „Berechtigung erforderlich“ fragen erst beim Einschalten nach Zugriff."
+  },
+  "welcomeGlobalOff": {
+    "message": "Die Erweiterung ist ausgeschaltet. Schalten Sie sie im Erweiterungsmenü wieder ein."
+  },
+  "welcomeRateLead": {
+    "message": "Gefällt Ihnen die Erweiterung? Wir freuen uns über eine Bewertung."
+  },
+  "welcomeRateLink": {
+    "message": "Im Store bewerten"
+  },
+  "welcomePermissionBadge": {
+    "message": "Berechtigung erforderlich"
+  },
+  "permissionDenied": {
+    "message": "Der Zugriff auf die Website wurde nicht gewährt."
   }
 }

@@ -69,7 +69,7 @@
     "message": "Shift+Cmd+Enter"
   },
   "otherExtensions": {
-    "message": "ดูส่วนขยาย Chrome"
+    "message": "ดูส่วนขยายอื่น"
   },
   "sendKey": {
     "message": "ปุ่มลัดสำหรับส่ง"
@@ -88,5 +88,83 @@
   },
   "languageAuto": {
     "message": "อัตโนมัติ"
+  },
+  "serviceEnterprise": {
+    "message": "Gemini Enterprise"
+  },
+  "settingsGuide": {
+    "message": "การตั้งค่าและคู่มือ"
+  },
+  "rateTitle": {
+    "message": "ให้คะแนนส่วนขยายนี้"
+  },
+  "welcomeFeatureA": {
+    "message": "กด Enter เพื่อขึ้นบรรทัดใหม่"
+  },
+  "welcomeFeatureB": {
+    "message": "ส่งด้วยคีย์ที่คุณเลือก"
+  },
+  "welcomeThanks": {
+    "message": "ขอบคุณที่ติดตั้ง! คุณเปลี่ยนคีย์ลัดสำหรับส่งได้ทุกเมื่อ"
+  },
+  "welcomeReload": {
+    "message": "โหลดหน้า AI ที่เปิดอยู่ใหม่"
+  },
+  "welcomeNewLine": {
+    "message": "ขึ้นบรรทัดใหม่"
+  },
+  "welcomeSend": {
+    "message": "ส่ง"
+  },
+  "welcomeTry": {
+    "message": "ลองใช้คีย์ที่นี่"
+  },
+  "welcomePlaceholder": {
+    "message": "พิมพ์ที่นี่แล้วกด Enter เพื่อขึ้นบรรทัดใหม่"
+  },
+  "welcomePractice": {
+    "message": "สำหรับฝึกเท่านั้น ข้อความที่พิมพ์จะไม่ถูกส่งหรือบันทึก"
+  },
+  "welcomeNewLineOkay": {
+    "message": "ขึ้นบรรทัดใหม่แล้ว ลองใช้คีย์ลัดสำหรับส่งต่อได้เลย"
+  },
+  "welcomeMatched": {
+    "message": "ตรวจพบคีย์ลัดสำหรับส่งแล้ว ไม่มีการส่งข้อความ"
+  },
+  "welcomeWrongKey": {
+    "message": "ลองใช้คีย์ลัดสำหรับส่งที่แสดงด้านบน"
+  },
+  "welcomeLater": {
+    "message": "หากต้องการเปลี่ยนการตั้งค่าในภายหลัง"
+  },
+  "welcomePin": {
+    "message": "เปิด Gemini Enter Key Control จากเมนูส่วนขยายของเบราว์เซอร์ ปักหมุดไว้เพื่อเปิดได้เร็วขึ้น"
+  },
+  "welcomeSettings": {
+    "message": "การตั้งค่า"
+  },
+  "welcomeKeyboard": {
+    "message": "แป้นพิมพ์"
+  },
+  "welcomeServices": {
+    "message": "บริการที่รองรับ"
+  },
+  "welcomePermissionNote": {
+    "message": "บริการที่ระบุว่า “ต้องให้สิทธิ์” จะขอสิทธิ์เข้าถึงเมื่อคุณเปิดใช้เท่านั้น"
+  },
+  "welcomeGlobalOff": {
+    "message": "ส่วนขยายปิดอยู่ เปิดอีกครั้งได้จากป๊อปอัปของส่วนขยาย"
+  },
+  "welcomeRateLead": {
+    "message": "ชอบส่วนขยายนี้ไหม ฝากรีวิวให้เราหน่อย"
+  },
+  "welcomeRateLink": {
+    "message": "ให้คะแนนในสโตร์"
+  },
+  "welcomePermissionBadge": {
+    "message": "ต้องให้สิทธิ์"
+  },
+  "permissionDenied": {
+    "message": "ไม่ได้รับสิทธิ์เข้าถึงเว็บไซต์"
   }
 }

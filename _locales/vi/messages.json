@@ -69,7 +69,7 @@
     "message": "Shift+Cmd+Enter"
   },
   "otherExtensions": {
-    "message": "Xem tiện ích Chrome"
+    "message": "Xem các tiện ích khác"
   },
   "sendKey": {
     "message": "Phím tắt để gửi"
@@ -88,5 +88,83 @@
   },
   "languageAuto": {
     "message": "Tự động"
+  },
+  "serviceEnterprise": {
+    "message": "Gemini Enterprise"
+  },
+  "settingsGuide": {
+    "message": "Cài đặt và hướng dẫn"
+  },
+  "rateTitle": {
+    "message": "Đánh giá tiện ích"
+  },
+  "welcomeFeatureA": {
+    "message": "Nhấn Enter để xuống dòng."
+  },
+  "welcomeFeatureB": {
+    "message": "Gửi bằng phím bạn chọn."
+  },
+  "welcomeThanks": {
+    "message": "Cảm ơn bạn đã cài đặt! Bạn có thể đổi phím tắt gửi bất cứ lúc nào."
+  },
+  "welcomeReload": {
+    "message": "Tải lại các trang AI đang mở."
+  },
+  "welcomeNewLine": {
+    "message": "Xuống dòng"
+  },
+  "welcomeSend": {
+    "message": "Gửi"
+  },
+  "welcomeTry": {
+    "message": "Thử phím tại đây"
+  },
+  "welcomePlaceholder": {
+    "message": "Nhập vào đây rồi nhấn Enter để xuống dòng."
+  },
+  "welcomePractice": {
+    "message": "Chỉ để luyện tập. Nội dung nhập ở đây không được gửi hoặc lưu."
+  },
+  "welcomeNewLineOkay": {
+    "message": "Đã xuống dòng. Bây giờ hãy thử phím tắt gửi."
+  },
+  "welcomeMatched": {
+    "message": "Đã nhận diện phím tắt gửi. Không có nội dung nào được gửi."
+  },
+  "welcomeWrongKey": {
+    "message": "Thử phím tắt gửi hiển thị ở trên."
+  },
+  "welcomeLater": {
+    "message": "Để thay đổi cài đặt sau này"
+  },
+  "welcomePin": {
+    "message": "Mở Gemini Enter Key Control trong trình đơn tiện ích của trình duyệt. Ghim tiện ích để truy cập nhanh hơn."
+  },
+  "welcomeSettings": {
+    "message": "Cài đặt"
+  },
+  "welcomeKeyboard": {
+    "message": "Bàn phím"
+  },
+  "welcomeServices": {
+    "message": "Dịch vụ được hỗ trợ"
+  },
+  "welcomePermissionNote": {
+    "message": "Dịch vụ có nhãn “Cần cấp quyền” chỉ yêu cầu quyền truy cập khi được bật."
+  },
+  "welcomeGlobalOff": {
+    "message": "Tiện ích đang tắt. Bạn có thể bật lại trong bảng điều khiển của tiện ích."
+  },
+  "welcomeRateLead": {
+    "message": "Bạn thích tiện ích này? Hãy để lại đánh giá nhé."
+  },
+  "welcomeRateLink": {
+    "message": "Đánh giá trên cửa hàng"
+  },
+  "welcomePermissionBadge": {
+    "message": "Cần cấp quyền"
+  },
+  "permissionDenied": {
+    "message": "Chưa cấp quyền truy cập trang web."
   }
 }

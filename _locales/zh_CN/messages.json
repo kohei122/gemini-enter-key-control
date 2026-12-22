@@ -69,7 +69,7 @@
     "message": "Shift+Cmd+Enter"
   },
   "otherExtensions": {
-    "message": "查看 Chrome 扩展"
+    "message": "查看其他扩展程序"
   },
   "sendKey": {
     "message": "发送键"
@@ -88,5 +88,83 @@
   },
   "languageAuto": {
     "message": "自动"
+  },
+  "serviceEnterprise": {
+    "message": "Gemini Enterprise"
+  },
+  "settingsGuide": {
+    "message": "设置与使用指南"
+  },
+  "rateTitle": {
+    "message": "评价此扩展程序"
+  },
+  "welcomeFeatureA": {
+    "message": "按 Enter 键换行。"
+  },
+  "welcomeFeatureB": {
+    "message": "用您选定的快捷键发送。"
+  },
+  "welcomeThanks": {
+    "message": "感谢安装！您可以随时更改发送快捷键。"
+  },
+  "welcomeReload": {
+    "message": "请重新加载已经打开的 AI 页面。"
+  },
+  "welcomeNewLine": {
+    "message": "换行"
+  },
+  "welcomeSend": {
+    "message": "发送"
+  },
+  "welcomeTry": {
+    "message": "在这里试试快捷键"
+  },
+  "welcomePlaceholder": {
+    "message": "在这里输入内容，然后按 Enter 键换行。"
+  },
+  "welcomePractice": {
+    "message": "仅供练习。输入的内容不会发送或保存。"
+  },
+  "welcomeNewLineOkay": {
+    "message": "已换行。现在试试发送快捷键。"
+  },
+  "welcomeMatched": {
+    "message": "已识别发送快捷键。未发送任何内容。"
+  },
+  "welcomeWrongKey": {
+    "message": "试试上面显示的发送快捷键。"
+  },
+  "welcomeLater": {
+    "message": "稍后如何更改设置"
+  },
+  "welcomePin": {
+    "message": "从浏览器的扩展程序菜单打开 Gemini Enter Key Control。固定后可更快打开。"
+  },
+  "welcomeSettings": {
+    "message": "设置"
+  },
+  "welcomeKeyboard": {
+    "message": "键盘"
+  },
+  "welcomeServices": {
+    "message": "支持的服务"
+  },
+  "welcomePermissionNote": {
+    "message": "标记为“需要权限”的服务仅在开启时请求访问权限。"
+  },
+  "welcomeGlobalOff": {
+    "message": "扩展程序已关闭。您可以在扩展程序弹窗中重新开启。"
+  },
+  "welcomeRateLead": {
+    "message": "如果您喜欢此扩展程序，欢迎留下评价。"
+  },
+  "welcomeRateLink": {
+    "message": "在商店中评价"
+  },
+  "welcomePermissionBadge": {
+    "message": "需要权限"
+  },
+  "permissionDenied": {
+    "message": "未获得网站访问权限。"
   }
 }

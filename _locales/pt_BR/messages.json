@@ -69,7 +69,7 @@
     "message": "Shift+Cmd+Enter"
   },
   "otherExtensions": {
-    "message": "Ver extensões do Chrome"
+    "message": "Ver outras extensões"
   },
   "sendKey": {
     "message": "Tecla de envio"
@@ -88,5 +88,83 @@
   },
   "languageAuto": {
     "message": "Automático"
+  },
+  "serviceEnterprise": {
+    "message": "Gemini Enterprise"
+  },
+  "settingsGuide": {
+    "message": "Configurações e guia"
+  },
+  "rateTitle": {
+    "message": "Avaliar esta extensão"
+  },
+  "welcomeFeatureA": {
+    "message": "Pressione Enter para quebrar a linha."
+  },
+  "welcomeFeatureB": {
+    "message": "Envie com as teclas que preferir."
+  },
+  "welcomeThanks": {
+    "message": "Obrigado por instalar! Você pode mudar o atalho de envio quando quiser."
+  },
+  "welcomeReload": {
+    "message": "Recarregue as páginas de IA que já estão abertas."
+  },
+  "welcomeNewLine": {
+    "message": "Quebra de linha"
+  },
+  "welcomeSend": {
+    "message": "Enviar"
+  },
+  "welcomeTry": {
+    "message": "Teste as teclas aqui"
+  },
+  "welcomePlaceholder": {
+    "message": "Digite aqui e pressione Enter para quebrar a linha."
+  },
+  "welcomePractice": {
+    "message": "Apenas para praticar. Nada do que você digitar será enviado ou salvo."
+  },
+  "welcomeNewLineOkay": {
+    "message": "Linha quebrada. Agora teste o atalho de envio."
+  },
+  "welcomeMatched": {
+    "message": "Atalho de envio reconhecido. Nada foi enviado."
+  },
+  "welcomeWrongKey": {
+    "message": "Teste o atalho de envio mostrado acima."
+  },
+  "welcomeLater": {
+    "message": "Para mudar as configurações depois"
+  },
+  "welcomePin": {
+    "message": "Abra Gemini Enter Key Control no menu de extensões do navegador. Fixe a extensão para acessá-la mais rápido."
+  },
+  "welcomeSettings": {
+    "message": "Configurações"
+  },
+  "welcomeKeyboard": {
+    "message": "Teclado"
+  },
+  "welcomeServices": {
+    "message": "Serviços compatíveis"
+  },
+  "welcomePermissionNote": {
+    "message": "Serviços marcados com “Requer permissão” só pedem acesso quando ativados."
+  },
+  "welcomeGlobalOff": {
+    "message": "A extensão está desativada. Reative-a pelo painel da extensão."
+  },
+  "welcomeRateLead": {
+    "message": "Gostou? Considere deixar uma avaliação."
+  },
+  "welcomeRateLink": {
+    "message": "Avaliar na loja"
+  },
+  "welcomePermissionBadge": {
+    "message": "Requer permissão"
+  },
+  "permissionDenied": {
+    "message": "O acesso ao site não foi concedido."
   }
 }

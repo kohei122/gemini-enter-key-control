@@ -69,7 +69,7 @@
     "message": "Shift+Cmd+Enter"
   },
   "otherExtensions": {
-    "message": "Lihat ekstensi Chrome"
+    "message": "Lihat ekstensi lain"
   },
   "sendKey": {
     "message": "Pintasan kirim"
@@ -88,5 +88,83 @@
   },
   "languageAuto": {
     "message": "Otomatis"
+  },
+  "serviceEnterprise": {
+    "message": "Gemini Enterprise"
+  },
+  "settingsGuide": {
+    "message": "Pengaturan dan panduan"
+  },
+  "rateTitle": {
+    "message": "Beri nilai ekstensi ini"
+  },
+  "welcomeFeatureA": {
+    "message": "Tekan Enter untuk membuat baris baru."
+  },
+  "welcomeFeatureB": {
+    "message": "Kirim dengan tombol pilihan Anda."
+  },
+  "welcomeThanks": {
+    "message": "Terima kasih telah memasang ekstensi ini! Pintasan kirim bisa diubah kapan saja."
+  },
+  "welcomeReload": {
+    "message": "Muat ulang halaman AI yang sudah terbuka."
+  },
+  "welcomeNewLine": {
+    "message": "Baris baru"
+  },
+  "welcomeSend": {
+    "message": "Kirim"
+  },
+  "welcomeTry": {
+    "message": "Coba tombolnya di sini"
+  },
+  "welcomePlaceholder": {
+    "message": "Ketik di sini, lalu tekan Enter untuk membuat baris baru."
+  },
+  "welcomePractice": {
+    "message": "Hanya untuk latihan. Ketikan Anda tidak dikirim atau disimpan."
+  },
+  "welcomeNewLineOkay": {
+    "message": "Baris baru ditambahkan. Sekarang coba pintasan kirim."
+  },
+  "welcomeMatched": {
+    "message": "Pintasan kirim terdeteksi. Tidak ada yang dikirim."
+  },
+  "welcomeWrongKey": {
+    "message": "Coba pintasan kirim yang tercantum di atas."
+  },
+  "welcomeLater": {
+    "message": "Untuk mengubah pengaturan nanti"
+  },
+  "welcomePin": {
+    "message": "Buka Gemini Enter Key Control dari menu ekstensi browser. Sematkan agar lebih mudah diakses."
+  },
+  "welcomeSettings": {
+    "message": "Pengaturan"
+  },
+  "welcomeKeyboard": {
+    "message": "Papan ketik"
+  },
+  "welcomeServices": {
+    "message": "Layanan yang didukung"
+  },
+  "welcomePermissionNote": {
+    "message": "Layanan bertanda “Perlu izin” hanya meminta akses saat diaktifkan."
+  },
+  "welcomeGlobalOff": {
+    "message": "Ekstensi dinonaktifkan. Aktifkan kembali dari panel ekstensi."
+  },
+  "welcomeRateLead": {
+    "message": "Suka ekstensi ini? Silakan beri ulasan."
+  },
+  "welcomeRateLink": {
+    "message": "Beri nilai di toko"
+  },
+  "welcomePermissionBadge": {
+    "message": "Perlu izin"
+  },
+  "permissionDenied": {
+    "message": "Akses situs tidak diberikan."
   }
 }

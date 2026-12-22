@@ -69,7 +69,7 @@
     "message": "Shift+Cmd+Enter"
   },
   "otherExtensions": {
-    "message": "Chrome 확장 보기"
+    "message": "다른 확장 프로그램 보기"
   },
   "sendKey": {
     "message": "전송 키"
@@ -88,5 +88,83 @@
   },
   "languageAuto": {
     "message": "자동"
+  },
+  "serviceEnterprise": {
+    "message": "Gemini Enterprise"
+  },
+  "settingsGuide": {
+    "message": "설정 및 사용법"
+  },
+  "rateTitle": {
+    "message": "확장 프로그램 평가하기"
+  },
+  "welcomeFeatureA": {
+    "message": "Enter 키로 줄바꿈하세요."
+  },
+  "welcomeFeatureB": {
+    "message": "원하는 키로 전송하세요."
+  },
+  "welcomeThanks": {
+    "message": "설치해 주셔서 감사합니다! 전송 단축키는 언제든 변경할 수 있습니다."
+  },
+  "welcomeReload": {
+    "message": "이미 열려 있는 AI 페이지를 새로고침하세요."
+  },
+  "welcomeNewLine": {
+    "message": "줄바꿈"
+  },
+  "welcomeSend": {
+    "message": "전송"
+  },
+  "welcomeTry": {
+    "message": "여기에서 키를 시험해 보세요"
+  },
+  "welcomePlaceholder": {
+    "message": "여기에 입력한 다음 Enter 키를 눌러 줄을 바꿔 보세요."
+  },
+  "welcomePractice": {
+    "message": "연습용입니다. 입력한 내용은 전송되거나 저장되지 않습니다."
+  },
+  "welcomeNewLineOkay": {
+    "message": "줄을 바꿨습니다. 이제 전송 단축키를 시험해 보세요."
+  },
+  "welcomeMatched": {
+    "message": "전송 단축키가 감지되었습니다. 실제로 전송하지 않았습니다."
+  },
+  "welcomeWrongKey": {
+    "message": "위에 표시된 전송 단축키를 시험해 보세요."
+  },
+  "welcomeLater": {
+    "message": "나중에 설정을 바꾸려면"
+  },
+  "welcomePin": {
+    "message": "브라우저의 확장 프로그램 메뉴에서 Gemini Enter Key Control을 여세요. 고정하면 더 빠르게 열 수 있습니다."
+  },
+  "welcomeSettings": {
+    "message": "설정"
+  },
+  "welcomeKeyboard": {
+    "message": "키보드"
+  },
+  "welcomeServices": {
+    "message": "지원 서비스"
+  },
+  "welcomePermissionNote": {
+    "message": "“권한 필요”로 표시된 서비스는 켤 때만 접근 권한을 요청합니다."
+  },
+  "welcomeGlobalOff": {
+    "message": "확장 프로그램이 꺼져 있습니다. 확장 프로그램 팝업에서 다시 켤 수 있습니다."
+  },
+  "welcomeRateLead": {
+    "message": "마음에 드신다면 리뷰를 남겨 주세요."
+  },
+  "welcomeRateLink": {
+    "message": "스토어에서 평가하기"
+  },
+  "welcomePermissionBadge": {
+    "message": "권한 필요"
+  },
+  "permissionDenied": {
+    "message": "사이트 접근 권한이 허용되지 않았습니다."
   }
 }

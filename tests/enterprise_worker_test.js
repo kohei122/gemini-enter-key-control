@@ -18,7 +18,7 @@ const page = { id: "test", url: host + "/cid/demo/sessions/test", tab: { id: 5 }
 
 async function run() {
   const manifest = JSON.parse(read("manifest.json"));
-  assert.equal(manifest.version, "1.7.0");
+  assert.equal(manifest.version, "1.7.1");
   assert.deepEqual(manifest.permissions, ["storage", "activeTab", "scripting"]);
   assert.deepEqual(manifest.optional_host_permissions,
     ["https://www.google.com/*", "https://flow.google.com/*", origin]);

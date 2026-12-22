@@ -1267,7 +1267,7 @@ function verifyManifestScope() {
       .filter((match) => match === "https://chat.google.com/*").length,
     1
   );
-  assert.strictEqual(manifest.version, "1.7.0");
+  assert.strictEqual(manifest.version, "1.7.1");
   assert.strictEqual(Object.hasOwn(manifest, "host_permissions"), false);
   assert.strictEqual(Object.hasOwn(manifest, "web_accessible_resources"), false);
   assert(!manifest.content_scripts
@@ -1345,7 +1345,9 @@ function verifyLocalesAndLanguageIndependentFlowSignals() {
     expectedKeys ||= keys;
     assert.deepStrictEqual(keys, expectedKeys);
     assert.strictEqual(messages.flowShortcutNotice.message, expectedNotices[localeName]);
-    assert(messages.appDescription.message.includes("Google Chat"));
+    assert(messages.appDescription.message.trim().length > 0);
+    assert(messages.appDescription.message.length <= 132);
+    assert(!/Gemini|Google|NotebookLM|Gmail/i.test(messages.appDescription.message));
     assert(messages.sidePanelNotice.message.includes("Google Chat"));
     const combinedMessages = Object.values(messages)
       .map((entry) => entry.message)

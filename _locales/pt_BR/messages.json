@@ -1,6 +1,6 @@
 {
   "appDescription": {
-    "message": "Use Enter para quebrar linhas no Gemini, Gemini Enterprise, Gemini Notebook, Google Chat, Google Flow e Modo IA da Busca Google."
+    "message": "Pressione Enter para quebrar a linha e envie com o atalho que preferir nos campos compatíveis."
   },
   "appName": {
     "message": "Gemini Enter Key Control (by marusin)"

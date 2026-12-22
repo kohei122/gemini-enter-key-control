@@ -1,6 +1,6 @@
 {
   "appDescription": {
-    "message": "Gemini, Gemini Enterprise, Gemini Notebook, Google Chat, Google Flow ve Google Arama AI Modu’nda Enter ile yeni satıra geçin."
+    "message": "Desteklenen sohbetlerde Enter ile yeni satıra geçin, mesajınızı seçtiğiniz kısayolla gönderin."
   },
   "appName": {
     "message": "Gemini Enter Key Control (by marusin)"

@@ -1,6 +1,6 @@
 {
   "appDescription": {
-    "message": "Salto de línea con Enter en Gemini, Gemini Enterprise, Gemini Notebook, Google Chat, Google Flow y modo IA del buscador Google."
+    "message": "Pulsa Enter para añadir un salto de línea y envía con el atajo que elijas en los campos compatibles."
   },
   "appName": {
     "message": "Gemini Enter Key Control (by marusin)"

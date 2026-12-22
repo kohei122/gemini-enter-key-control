@@ -1,6 +1,6 @@
 {
   "appDescription": {
-    "message": "在 Gemini、Gemini Enterprise、Gemini Notebook（原 NotebookLM）、Google Chat、Google Flow 和 Google 搜索 AI 模式中，按 Enter 键换行，减少误发送。"
+    "message": "按 Enter 换行，写完后用喜欢的快捷键发送，减少误发送。"
   },
   "appName": {
     "message": "Gemini Enter Key Control (by marusin)"

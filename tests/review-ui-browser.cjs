@@ -191,7 +191,7 @@ async function run(){
       return !(await targets()).some(x=>x.url===entry+"popup.html");
     });
     const upgraded=await open(entry+"popup.html",240,620);
-    await later("same extension id upgraded to 1.7.0",()=>exec(upgraded,"chrome.runtime.getManifest().version==='1.7.0'"));
+    await later("same extension id upgraded to 1.7.1",()=>exec(upgraded,"chrome.runtime.getManifest().version==='1.7.1'"));
     await later("upgrade preserves OFF, service OFF, language and shortcut; Enterprise stays OFF",()=>exec(upgraded,"document.documentElement.dataset.settingsReady==='true' && document.documentElement.lang==='ja' && !document.getElementById('toggle').checked && !document.getElementById('enterprise-service-toggle').checked && !document.getElementById('notebook-service-toggle').checked && document.querySelector('[name=mode]:checked').value==='ctrl'"));
     assert.equal((await targets()).filter(t=>t.type==="page"&&t.url===entry+"welcome.html").length,0);
     assert.equal(await exec(upgraded,"chrome.permissions.contains({origins:['https://enterprise.gemini.google.com/*']})"),false);

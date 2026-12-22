@@ -1,6 +1,6 @@
 {
   "appDescription": {
-    "message": "Enter wstawia nowy wiersz w Gemini, Gemini Enterprise, Gemini Notebook, Google Chat, Google Flow i trybie AI wyszukiwarki Google."
+    "message": "Wstawiaj nowy wiersz klawiszem Enter i wysyłaj wybranym skrótem tam, gdzie jest obsługiwany."
   },
   "appName": {
     "message": "Gemini Enter Key Control (by marusin)"

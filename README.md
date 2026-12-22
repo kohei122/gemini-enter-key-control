@@ -67,6 +67,10 @@ A Chrome and Edge extension that controls Enter key behavior in Gemini, Gemini E
 
 ## Changelog
 
+### 1.7.1
+
+- Revise localized short descriptions and store listing wording to avoid keyword lists. No functional or permission changes from the 1.7.0 review build.
+
 ### 1.7.0
 
 - Add Gemini Enterprise at enterprise.gemini.google.com as the sixth supported service. It is off by default; host access is requested only when you enable it.

@@ -1,6 +1,6 @@
 {
   "appDescription": {
-    "message": "Gemini, Gemini Enterprise, Gemini Notebook(구 NotebookLM), Google Chat, Google Flow, Google 검색 AI 모드에서 Enter로 줄바꿈해 실수로 전송하는 일을 줄입니다."
+    "message": "Enter 키로 줄을 바꾸고 원하는 단축키로 전송하세요. 작성 중 실수로 보내는 일을 줄일 수 있습니다."
   },
   "appName": {
     "message": "Gemini Enter Key Control (by marusin)"

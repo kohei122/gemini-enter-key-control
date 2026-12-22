@@ -1,6 +1,6 @@
 {
   "appDescription": {
-    "message": "اضغط Enter لسطر جديد في Gemini وGemini Enterprise وGemini Notebook (NotebookLM) وGoogle Chat وGoogle Flow ووضع AI في بحث Google."
+    "message": "اضغط Enter لبدء سطر جديد، وأرسل باختصار تختاره في المحادثات المدعومة."
   },
   "appName": {
     "message": "Gemini Enter Key Control (by marusin)"

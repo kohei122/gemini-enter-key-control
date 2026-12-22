@@ -1,6 +1,6 @@
 {
   "appDescription": {
-    "message": "Nieuwe regel met Enter in Gemini, Gemini Enterprise, Gemini Notebook, Google Chat, Google Flow en AI-modus van Google Zoeken."
+    "message": "Begin een nieuwe regel met Enter en verstuur met je eigen sneltoets waar die wordt ondersteund."
   },
   "appName": {
     "message": "Gemini Enter Key Control (by marusin)"

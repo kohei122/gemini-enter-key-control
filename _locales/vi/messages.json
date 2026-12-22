@@ -1,6 +1,6 @@
 {
   "appDescription": {
-    "message": "Dùng Enter để xuống dòng trong Gemini, Gemini Enterprise, Gemini Notebook, Google Chat, Google Flow và chế độ AI của Google Search."
+    "message": "Nhấn Enter để xuống dòng và dùng phím tắt bạn chọn để gửi trong các cuộc trò chuyện được hỗ trợ."
   },
   "appName": {
     "message": "Gemini Enter Key Control (by marusin)"
